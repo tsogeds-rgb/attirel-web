@@ -1,70 +1,237 @@
 ---
 import BrandGuide from '../../components/BrandGuide.astro';
+import AffLink from '../../components/AffLink.astro';
+import type { ConversionTable } from '../../config/sizeConversions';
+
+const linkClass =
+  'font-semibold text-plum underline decoration-plum/40 underline-offset-2 hover:decoration-plum';
 
 const fitSections = [
   {
-    category: 'Tops & blazers',
-    text: "Mango drafts to a slim Spanish fit block, so shirts and knits tend to sit close through the shoulders and arms compared with American labels. Blazers, a Mango signature, are commonly reported narrow across the back and snug in the upper arm; US shoppers who like room for a sweater underneath frequently take one size up from their usual, while those wanting the sharp European silhouette stay with the size that skims.",
+    category: 'One alpha chart, two numeric charts',
+    text: [
+      `Mango's size guide has a dropdown per garment type — Tops, T-shirts, Shirts &amp; Blouses, Blazers, Jackets and overshirts, Dresses and jumpsuits, Pants — and each shows an alpha table (XXS to 4XL) and a numeric table (US 0 upward). The seven alpha tables agree with one another at every single cell: an M is a 92 cm bust, 72 waist, 100 hip whether it's a blouse or a blazer.`,
+      `The numeric tables don't. <strong>Blazers, jackets and pants</strong> use a fine ladder in 4-cm steps: size 6 is a 90 cm bust, 8 is 94, 10 is 98, running to 22 at 126. <strong>Shirts, tops, t-shirts and dresses</strong> use a different ladder that is simply the alpha chart renamed: 6 is M (92), 8 is L (98), 10 is XL (104), 20 is 4XL (140). So a Mango size 8 is a 94 cm bust in a jacket and a 98 cm bust in a dress, and the two ladders drift apart by 18 cm at size 20. If you shop Mango by number, the number means different things in different departments. If you shop by letter, it doesn't.`,
+      `Mango's own international-conversion table, printed beneath every chart, uses the shirts reading (US 6 = M, US 8 = L) — including beneath the blazer chart, where the numeric table directly above it says US 6 is a 90 cm bust and US 8 is 94. The page contradicts itself; we've transcribed both and left them as published.`,
+    ],
   },
   {
-    category: 'Bottoms & denim',
-    text: "Trousers and jeans follow the same trim European proportions: waists tend to measure honest-to-snug rather than generous, and thighs run lean. Shoppers coming from vanity-sized US brands are often surprised by how little hidden ease there is, which is why sizing up one in tailored pants is such common advice. Wide-leg and slouchy cuts carry more room by design and are usually fine at your regular size.",
+    category: 'Split sizes mean the larger half',
+    text: [
+      `Mango sells in-between sizes — XS-S, S-M, M-L, L-XL, XL-XXL, 1XL-2XL, 3XL-4XL — and the chart gives each one the measurements of its <em>larger</em> half, exactly: XS-S is 86/66/94, the same as S; M-L is 98/78/106, the same as L. A split size is not a half-step on the body chart; it's the bigger of the two letters with, presumably, a cut that sits between. Not every department sells every split (Pants has XXS-XS, Jackets has XL-XXL, Shirts has neither).`,
+    ],
   },
   {
-    category: 'Dresses & outerwear',
-    text: "Fitted dresses are cut for a narrow frame through the ribcage and hips, and zip-back styles have little give, so between-size shoppers tend to go up. Coats sit closer to the body than typical American outerwear (lovely open, restrictive when buttoned over knitwear), so many buyers choose the larger size in wool coats they plan to layer through winter.",
+    category: 'Points, not bands, and a 4 → 6 jump',
+    text: [
+      `Every Mango figure is a single number — the body measurement a size is drafted for, not a range it covers. Steps are 4 cm through XXS–S (78, 82, 86), then <strong>6 cm</strong> from S to M (86 → 92) and on to XXL, then 6 and 8 cm into the extended sizes (XXL 110, 1XL 116, 2XL 124, 3XL 132, 4XL 140). The S-to-M gap is where most "Mango runs small" reports come from: a 89 cm bust is 3 cm from both and the chart gives no guidance; the garment's cut decides, and Mango's cuts are slim. Between two points, the larger is the safer buy in anything structured.`,
+    ],
+  },
+  {
+    category: 'Men: chest called “bust”, pants numbers that aren’t inches',
+    text: [
+      `Men's shirts run XS to XXL with a neck, "bust" (Mango's word for chest) and waist: XS 36.6 / 96 / 76, S 37.8 / 100 / 80, M 39 / 104 / 84, L 40.2 / 110 / 90, XL 41.4 / 116 / 96, XXL 42.6 / 120 / 100 cm. Neck steps a constant 1.2 cm; chest steps 4, 4, 6, 6, 4.`,
+      `Men's pants have an alpha chart (XS 76/90 to XXL 100/114, waist/hip) and a numeric chart labelled 29 to 38. Those numbers look like waist inches but aren't: a <strong>32 is an 84 cm waist, which is 33.1 inches</strong>, and a 38 is 96 cm (37.8 in). They're a finer cm ladder with inch-shaped labels, offset from the alpha chart so that S = 30, M = 32, XL = 38, and L (90 cm) falls between a 34 (88) and a 36 (92). Buy by your waist in cm, not by the trouser size you wear elsewhere.`,
+    ],
+  },
+  {
+    category: 'Shoes: no US 7 or 8 for women, no 9½ or 10 for men',
+    text: [
+      `Mango's shoes are EU-sized, and the US labels are conversions with gaps. Women's: EU 35 is US 5 (23 cm), 36 is 6 (23.5), 37 is 6½ (24), 38 is 7½ (24.5), 39 is 8½ (25), 40 is 9 (26), 41 is 9½ (26.5), 42 is 10 (27.5). There is no 7 and no 8; if you're a US 7, Mango's 37 (6½, 24 cm) and 38 (7½, 24.5 cm) straddle you by half a centimetre. Men's: EU 39 is US 7 (25.5 cm) through 43 = 9 (27.5), then 44 = 10½ (28.5), 45 = 11, 46 = 12 (29.5) — no 9½ or 10, and a full centimetre between the 9 and the 10½.`,
+      `The two scales don't line up with each other either: men's 7 is 25.5 cm and women's 10 is 27.5, so the usual "men's = women's minus 1½" doesn't hold. Measure your foot in cm and read the column for the shoe you're buying.`,
+    ],
+  },
+];
+
+const charts: ConversionTable[] = [
+  {
+    heading: 'Mango women’s — alpha sizes (all garment types)',
+    note: 'The same figures appear on every women’s garment table. Tops, t-shirts and shirts publish no hip. Captured 26 November 2026, cm tab.',
+    minWidth: 520,
+    headers: ['Size', 'Bust', 'Waist', 'Hip'],
+    rows: [
+      ['XXS', '78', '59', '86'],
+      ['XXS-XS / XS', '82', '62', '90'],
+      ['XS-S / S', '86', '66', '94'],
+      ['S-M / M', '92', '72', '100'],
+      ['M-L / L', '98', '78', '106'],
+      ['L-XL / XL', '104', '85', '112'],
+      ['XL-XXL / XXL', '110', '92', '118'],
+      ['1XL', '116', '99', '124'],
+      ['1XL-2XL / 2XL', '124', '108', '132'],
+      ['3XL', '132', '117', '140'],
+      ['3XL-4XL / 4XL', '140', '126', '148'],
+    ],
+  },
+  {
+    heading: 'Mango women’s — numeric, two ladders',
+    note: 'Tailoring = Blazers, Jackets and overshirts, Pants (0–22). Soft = Shirts & Blouses, Tops, T-shirts, Dresses and jumpsuits (0–20). Both are Mango’s tables; the alpha column is Mango’s own conversion for the soft ladder.',
+    noteAfter: true,
+    minWidth: 640,
+    headers: ['US', 'Tailoring bust / waist / hip', 'Soft bust / waist / hip', 'Soft = alpha'],
+    rows: [
+      ['0', '78 / 59 / 86', '78 / 59 / 86', 'XXS'],
+      ['2', '82 / 62 / 90', '82 / 62 / 90', 'XS'],
+      ['4', '86 / 66 / 94', '86 / 66 / 94', 'S'],
+      ['6', '90 / 70 / 98', '92 / 72 / 100', 'M'],
+      ['8', '94 / 74 / 102', '98 / 78 / 106', 'L'],
+      ['10', '98 / 78 / 106', '104 / 85 / 112', 'XL'],
+      ['12', '104 / 85 / 112', '110 / 92 / 118', 'XXL'],
+      ['14', '110 / 92 / 118', '116 / 99 / 124', '1XL'],
+      ['16', '114 / 97 / 122', '124 / 108 / 132', '2XL'],
+      ['18', '118 / 102 / 126', '132 / 117 / 140', '3XL'],
+      ['20', '122 / 107 / 130', '140 / 126 / 148', '4XL'],
+      ['22', '126 / 112 / 134', '—', '—'],
+    ],
+  },
+  {
+    heading: 'Mango men’s — shirts and pants',
+    note: '“Bust” is Mango’s column name for chest. Pants numeric labels are cm body sizes, not waist inches.',
+    minWidth: 600,
+    headers: ['Size', 'Neck', 'Chest (“bust”)', 'Waist', 'Hip (pants)'],
+    rows: [
+      ['XS', '36.6', '96', '76', '90'],
+      ['S / 30', '37.8', '100', '80', '94'],
+      ['M / 32', '39', '104', '84', '98'],
+      ['L', '40.2', '110', '90', '104'],
+      ['XL / 38', '41.4', '116', '96', '110'],
+      ['XXL', '42.6', '120', '100', '114'],
+      ['29', '—', '—', '72', '86'],
+      ['31', '—', '—', '80', '94'],
+      ['34', '—', '—', '88', '102'],
+      ['36', '—', '—', '92', '106'],
+    ],
+  },
+  {
+    heading: 'Mango shoes — foot length, cm',
+    note: 'EU is the native size; US labels are Mango’s. Women’s has no US 7 or 8; men’s has no 9½ or 10.',
+    noteAfter: true,
+    minWidth: 520,
+    headers: ['EU', 'Women’s US', 'Women’s cm', 'Men’s US', 'Men’s cm'],
+    rows: [
+      ['35', '5', '23', '—', '—'],
+      ['36', '6', '23.5', '—', '—'],
+      ['37', '6½', '24', '—', '—'],
+      ['38', '7½', '24.5', '—', '—'],
+      ['39', '8½', '25', '7', '25.5'],
+      ['40', '9', '26', '7½', '26'],
+      ['41', '9½', '26.5', '8', '26.5'],
+      ['42', '10', '27.5', '8½', '27'],
+      ['43', '—', '—', '9', '27.5'],
+      ['44', '—', '—', '10½', '28.5'],
+      ['45', '—', '—', '11', '29'],
+      ['46', '—', '—', '12', '29.5'],
+    ],
   },
 ];
 
 const faqs = [
   {
+    q: 'Does Mango run small?',
+    a: "Mango's chart is drafted to single body measurements in cm with a 6-cm jump between S (86 bust) and M (92). Anyone in that gap — and in the matching gaps up the chart — is between sizes on Mango's own figures, and the slim cuts make the smaller size feel tight. That's the chart, not a secret shrinkage. Measure in cm, and when you land between two points take the larger in anything structured.",
+  },
+  {
+    q: 'Is a Mango size 8 the same in a blazer and a dress?',
+    a: "No. Mango runs two numeric ladders. Blazers, jackets and pants use a 4-cm ladder where 8 is a 94 cm bust; shirts, tops and dresses use the alpha chart renamed, where 8 is L, a 98 cm bust. The letter sizes are the same across every department — the numbers aren't.",
+  },
+  {
+    q: 'What does XS-S or M-L mean at Mango?',
+    a: "A split size carries the measurements of its larger half on Mango's chart: XS-S is listed at the same bust, waist and hip as S, M-L the same as L. It is not a half-step between the two. Not every department sells every split size.",
+  },
+  {
     q: 'Is Mango sizing the same as Zara?',
-    a: "Close cousins. Both are Spanish brands cut on slim European blocks that run narrow against US sizing, and shoppers commonly find their Zara size carries over to Mango. Many report Mango feels slightly more consistent piece to piece than Zara, but the size-up-from-US instinct applies equally at both.",
+    a: "They're both Spanish, both cut slim, and shoppers often carry one size to the other — but Zara publishes no brand chart at all (measurements live on each product page), while Mango publishes a full one. Use Mango's cm figures here rather than a Zara size.",
   },
   {
-    q: 'Does Mango run small for US shoppers?',
-    a: "It tends to, yes. Mango's Spanish fit block is slimmer and narrower than the average American cut, particularly in shoulders, arms, and hips. Many US shoppers order one size above their usual, especially in structured pieces like blazers and fitted dresses.",
+    q: 'What is my Mango pants size?',
+    a: "For women, find your waist in cm: alpha runs XXS 59 to 4XL 126, numeric 0 (59) to 22 (112) in 4-cm steps. For men, the numbers 29–38 are not waist inches — a 32 is an 84 cm (33.1 in) waist — so match your cm waist to the chart.",
   },
   {
-    q: 'Should I size up in Mango blazers?',
-    a: "If you're used to American tailoring or plan to layer, sizing up is the commonly shared advice: Mango blazers run trim in the back and upper arms. If you want the cropped, sharply fitted European look over just a thin top, your skimming size delivers it best.",
-  },
-  {
-    q: 'What is my Mango size in US sizing?',
-    a: "Mango labels in EU sizing with US conversions shown at checkout on the US site. As a starting point, use the standard EU-to-US conversion charts on this page, then lean one size up if the piece is structured or fitted, since the slim cut eats into the ease a US shopper expects at their converted size.",
-  },
-  {
-    q: 'Do Mango jeans run true to size?',
-    a: "The waist tends to measure true-to-snug rather than roomy, and thighs run slim, so denim commonly feels tighter than the same number at a US brand. Stretch styles soften with wear; rigid ones don't, so between-size shoppers usually take the larger size in non-stretch washes.",
+    q: 'Why is there no women’s US 7 or 8 in Mango shoes?',
+    a: "Mango's shoes are EU-sized and the US labels are its conversions: EU 37 is 6½ (24 cm) and EU 38 is 7½ (24.5 cm), so 7 and 8 never appear. Measure your foot in cm and pick the EU size.",
   },
 ];
 
 const related = [
-  { href: '/size-guides/shein-size-chart-fit-guide/', label: 'Shein size chart & fit guide' },
+  { href: '/size-guides/zara/', label: 'Zara size guide (why there is no chart)' },
+  { href: '/size-guides/hm/', label: 'H&M size chart & fit guide' },
   { href: '/size-guides/uniqlo-size-chart-fit-guide/', label: 'Uniqlo size chart & fit guide' },
-  { href: '/blog/how-to-shop-online-between-sizes/', label: 'How to shop online when you fall between sizes' },
+  { href: '/how-to-measure/', label: 'How to measure yourself' },
 ];
 ---
 
 <BrandGuide
   brandKey="mango"
   brand="Mango"
-  title="Mango Size Chart & Fit Guide: Does It Run Small?"
-  description="Mango tends to run small with a slim European cut like Zara's, so many US shoppers size up one. EU-to-US conversions, fit notes, and sizing FAQ."
+  title="Mango Size Chart & Fit Guide: Two Numeric Ladders, Split Sizes, Shoes | Attirel"
+  description="Mango’s own size charts in cm: one alpha chart for every women’s garment but two numeric ladders (a size 8 blazer is 94 cm, a size 8 dress is 98), split sizes that mean the larger half, men’s pants numbers that aren’t inches, and shoes with no women’s US 7 or 8."
+  h1="Mango Size Chart & Fit Guide"
+  standardCharts={false}
+  chartsHeading="Mango’s size charts, as published"
+  typicalCharts={charts}
   fitSections={fitSections}
+  fitSectionsHeading="How Mango’s charts actually work"
   faqs={faqs}
   related={related}
+  breadcrumbs
 >
   <Fragment slot="verdict">
-    <strong>Mango tends to run small and narrow for US shoppers.</strong> Like fellow Spanish
-    brand Zara, it cuts to a slim European block with less ease through the shoulders, arms, and
-    hips than American labels. Many US shoppers size up one, particularly in blazers, fitted
-    dresses, and tailored pants — while relaxed and oversized styles usually fit true.
+    <p>
+      Mango publishes a single, consistent alpha chart for every women's garment — but two
+      different numeric charts under it, so a size 8 is a 94 cm bust in a blazer and a 98 cm
+      bust in a dress. Figures are single points in cm with a 6 cm jump from S to M, which is
+      where "runs small" comes from. Split sizes mean the larger letter. Men's pants numbers
+      aren't waist inches. Shoes skip women's US 7 and 8.
+    </p>
+  </Fragment>
+  <Fragment slot="method">
+    <ol class="mt-3 list-decimal space-y-2 pl-5">
+      <li>
+        <strong>Measure in cm</strong> — Mango's own words: bust "at the most protruding point",
+        waist "round the narrowest part of the abdomen", hip "at the widest point". Our <a
+          href="/how-to-measure/"
+          class={linkClass}>measuring guide</a
+        > shows where.
+      </li>
+      <li>
+        <strong>Buy by letter where you can.</strong> The alpha chart is the same in every
+        department; the numbers aren't.
+      </li>
+      <li>
+        <strong>Buying by number: check the department.</strong> Blazers, jackets, pants use the
+        tailoring ladder (6 = 90 cm bust); shirts, tops, dresses use the soft ladder (6 = M = 92).
+      </li>
+      <li>
+        <strong>Between two points, go up in structured pieces.</strong> The S→M step is 6 cm
+        and the cut is slim.
+      </li>
+      <li>
+        <strong>Men's pants by cm waist</strong>, not by the inch size you wear elsewhere — a
+        Mango 32 is 84 cm.
+      </li>
+      <li>
+        <strong>Shoes: measure your foot in cm and read the EU size.</strong>
+      </li>
+    </ol>
+  </Fragment>
+  <Fragment slot="charts-intro">
+    <p class="mt-3 leading-relaxed text-ink/85">
+      Every figure below is Mango's own, transcribed on 26 November 2026 from the cm tab of the
+      size guide on <AffLink brand="mango" href="https://shop.mango.com/us/en/size-guide"
+        >shop.mango.com</AffLink
+      > — Women: Tops, T-shirts, Shirts &amp; Blouses, Blazers, Jackets and overshirts, Dresses
+      and jumpsuits, Pants, Shoes; Men: Shirts, Pants, Shoes. Mango is cm-native. These same
+      figures are what <a href="https://www.attirel.ai/size-check" class={linkClass}
+        >Attirel's size check</a
+      > reads when it names your Mango size.
+    </p>
   </Fragment>
   <Fragment slot="tips">
-    <li><strong>Borrow your Zara size:</strong> the two Spanish brands share a similar slim block, so whatever works at Zara is the best starting guess at Mango.</li>
-    <li><strong>Size up in structure:</strong> blazers, sheath dresses, and tailored trousers carry the least ease; go one up if you're between sizes or layering.</li>
-    <li><strong>Let relaxed cuts be relaxed:</strong> styles sold as oversized or wide-leg already include the extra room, so stay with your regular size there.</li>
-    <li><strong>Convert from EU, then adjust:</strong> start with the standard EU-to-US chart below, and remember the slim cut means the converted size fits closer than a US brand's would.</li>
+    <li><strong>Letters are consistent; numbers aren't.</strong> Shop alpha across departments.</li>
+    <li><strong>Size 8 ≠ size 8.</strong> 94 cm bust in tailoring, 98 cm in shirts and dresses.</li>
+    <li><strong>XS-S means S.</strong> Split sizes carry the larger half's measurements.</li>
+    <li><strong>S → M is 6 cm.</strong> In the gap, go up for structured, stay for relaxed.</li>
+    <li><strong>Men's 32 = 84 cm waist.</strong> Not an inch size.</li>
+    <li><strong>No women's US 7 or 8 shoes.</strong> EU 37 is 6½, EU 38 is 7½.</li>
   </Fragment>
 </BrandGuide>
