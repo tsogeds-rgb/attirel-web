@@ -1,70 +1,208 @@
 ---
 import BrandGuide from '../../components/BrandGuide.astro';
+import AffLink from '../../components/AffLink.astro';
+import type { ConversionTable } from '../../config/sizeConversions';
+
+const linkClass =
+  'font-semibold text-plum underline decoration-plum/40 underline-offset-2 hover:decoration-plum';
 
 const fitSections = [
   {
-    category: 'Tops',
-    text: "Shein tops are drafted on Asian-influenced size blocks that tend to sit narrower in the shoulders and bust than US mall sizing, and shorter through the torso. Because the catalog is stocked by hundreds of different suppliers, two tops in the same labeled size can fit completely differently. The listing's own garment measurements and photo reviews are a far better guide than the size letter on the tag.",
+    category: 'Every Shein product has three tables. Only one is about that product.',
+    text: [
+      `Open the Size Guide on any Shein listing and you get a <strong>Product Chart</strong>, a <strong>Body Chart</strong>, and a section called <strong>How Buyer's Reviewed the Fit</strong>. The Product Chart is the garment, measured flat, with Shein's own footnote: "This data was obtained from manually measuring the product, it may be off by 1–2 CM." It is different on every item, and it is the only table that describes the thing you are buying.`,
+      `The Body Chart is not. We opened it on a men's sweater and on men's cargo jeans and got the same six rows to the centimetre — XS bust 88–92, S 92–96, M 96–100, L 100–105, XL 105–110, XXL 110–115, hip equal to bust at every size, height "180–185" for both L and XL. It's a Shein-wide template, not a measurement of either garment. The women's plus version does the same: 0XL bust 101–107 through 5XL 131–137 in touching 6-cm bands, hip always bust + 10.`,
+    ],
   },
   {
-    category: 'Bottoms & dresses',
-    text: "Jeans, trousers, and fitted dresses are where the small-running reputation bites hardest: hips and waists commonly measure tighter than the equivalent US size, and rise lengths vary wildly between listings. Bodycon and woven (non-stretch) styles leave no room for error, so many shoppers compare the item's listed measurements against a piece they already own before choosing.",
+    category: 'The body chart and the garment disagree by double digits',
+    text: [
+      `Put the two tables side by side on one item. A plus-size bodycon dress lists its 0XL garment bust at 90 cm and its 0XL body bust at 101–107 — the body band is 11 to 17 cm larger than the dress, every size up the ladder. A men's sweater runs the other way: garment bust 100 against a body band topping out at 92, 8 cm of ease the body chart never mentions. Shein's own model on the dress page is listed at bust 105, which the Body Chart puts in 0XL; she is wearing 1XL.`,
+      `None of this is a "runs small" or "runs large" rule. The template simply has nothing to do with the garment it sits beside. Shein is a marketplace of suppliers; each uploads a product chart, and Shein attaches a stock body chart.`,
+    ],
   },
   {
-    category: 'Plus & curve',
-    text: "Shein Curve runs on its own grading, and shoppers commonly report it fits closer to expectations than sizing up in the main range: the proportions are drafted for curvier bodies rather than just scaled up. Even so, consistency varies listing to listing, so the same rule applies: read the measurements table and recent reviews for the exact item, not the brand as a whole.",
+    category: '"True to size" means something different here',
+    text: [
+      `The third table is the one worth reading, and not for the reason Shein intends. Under "How Buyer's Reviewed the Fit" each item shows a Small / True to Size / Large split (typically 88–94% true) and then a list of actual buyers with their height, weight, bust, waist and hips next to the size they bought. On a slim striped top, size L was bought — and called true to size — by a 135 cm, 37 kg shopper with a 72 cm bust and by a 167 cm, 118 kg shopper with a 113 cm bust. Forty-one centimetres apart, same L, same verdict.`,
+      `It isn't one item. On a slim black dress reporting 90% true to size, every M buyer listed (bust 96, 98, 110) is larger than every L buyer (90, 91, 95). On a plus dress, 1XL went to a bust of 90 and a bust of 132. On baggy jeans, S went to a 72 cm waist and a 91 cm waist. When the same size is "true" for people 20–40 cm apart, the percentage is measuring whether buyers got what they expected, not whether the garment matches a body.`,
+    ],
+  },
+  {
+    category: 'Sizes 8 and 10 are one garment, and there is often no 16',
+    text: [
+      `Shein's women's US scale on the items we captured runs 0, 2, 4, 6, <strong>8/10</strong>, 12, 14. The 8/10 is a single garment, labelled L, and several items stop at 12 or 14 with no 16 — the plus range (0XL–5XL, US 12–22) picks up from there on a separate ladder. Bras are different again: sold by alpha only (0XL–5XL) with a garment under-bust band and <strong>no cup size anywhere</strong>, and the same 0XL is labelled US 10 on a bra and US 12 on a dress.`,
+    ],
+  },
+  {
+    category: 'Shoes: a real chart, with gaps in the US labels',
+    text: [
+      `Footwear is the one place Shein publishes something you can measure against: foot length and ball-of-foot circumference per EU size, product by product. On a pair of pumps the foot length stepped a steady 0.67 cm per EU size (US 6 = 22.73 cm up to US 10.5 = 26.75) — but the US column skipped 7.5, 8.5 and 10, because EU 39 is labelled US 8, 40 is 9 and 42 is 10.5. Measure your foot in cm and buy the EU size; ignore the US label.`,
+    ],
+  },
+];
+
+const charts: ConversionTable[] = [
+  {
+    heading: 'Shein men’s Body Chart — the template (cm)',
+    note: 'Identical on a men’s sweater and on men’s cargo jeans, captured 26 November 2026. A Shein-wide table, not a measurement of either garment.',
+    minWidth: 560,
+    headers: ['US', 'Size', 'Height', 'Bust', 'Waist', 'Hip'],
+    rows: [
+      ['34', 'XS', '165–170', '88–92', '72–76', '88–92'],
+      ['36', 'S', '170–175', '92–96', '76–80', '92–96'],
+      ['38', 'M', '175–180', '96–100', '80–84', '96–100'],
+      ['40', 'L', '180–185', '100–105', '84–89', '100–105'],
+      ['42', 'XL', '180–185', '105–110', '89–94', '105–110'],
+      ['44', 'XXL', '185–190', '110–115', '94–99', '110–115'],
+    ],
+  },
+  {
+    heading: 'One plus-size dress: Body Chart vs Product Chart (cm)',
+    note: 'Lounesse bodycon dress, 0XL–5XL. The body band is 11–17 cm larger than the garment bust at every size. Shein’s stated garment error is ±1–2 cm.',
+    noteAfter: true,
+    minWidth: 600,
+    headers: ['US', 'Size', 'Body bust', 'Garment bust', 'Body hip', 'Garment hip'],
+    rows: [
+      ['12', '0XL', '101–107', '90', '111–117', '88'],
+      ['14', '1XL', '107–113', '96', '117–123', '94'],
+      ['16', '2XL', '113–119', '102', '123–129', '100'],
+      ['18', '3XL', '119–125', '108', '129–135', '106'],
+      ['20', '4XL', '125–131', '114', '135–141', '112'],
+      ['22', '5XL', '131–137', '120', '141–147', '118'],
+    ],
+  },
+  {
+    heading: 'One slim dress: who bought which size, per Shein',
+    note: 'From "How Buyer’s Reviewed the Fit" on a half-collar slim dress reporting 90% true to size. Buyer figures as Shein lists them (height/weight in cm/kg; bust, waist, hips in cm).',
+    noteAfter: true,
+    minWidth: 600,
+    headers: ['Size bought', 'Garment bust', 'Buyer', 'Buyer bust', 'Waist', 'Hips'],
+    rows: [
+      ['XS', '71.5', '136 / 36', '72', '57', '82'],
+      ['XS', '71.5', '168 / 65', '87', '81', '115'],
+      ['M', '79.5', '135 / 68', '98', '81', '97'],
+      ['M', '79.5', '152 / 65', '110', '96', '120'],
+      ['L', '85.5', '151 / 76', '90', '62', '114'],
+      ['L', '85.5', '140 / 75', '91', '82', '93'],
+      ['XL', '91.5', '172 / 90', '101', '95', '104'],
+    ],
+  },
+  {
+    heading: 'Shein pumps — foot length and ball girth per EU size (cm)',
+    note: 'One product’s chart; other shoes publish their own. US labels skip 7.5, 8.5 and 10.',
+    minWidth: 520,
+    headers: ['US', 'EU', 'Foot length', 'Ball-of-foot'],
+    rows: [
+      ['6', '36', '22.73', '21.35'],
+      ['6.5', '37', '23.4', '21.8'],
+      ['7', '38', '24.07', '22.25'],
+      ['8', '39', '24.74', '22.7'],
+      ['9', '40', '25.41', '23.15'],
+      ['9.5', '41', '26.08', '23.6'],
+      ['10.5', '42', '26.75', '24.05'],
+    ],
   },
 ];
 
 const faqs = [
   {
-    q: 'Should I order a size up on Shein?',
-    a: "Often, but not always, and that's the catch. Shein tends to run about a size small versus US sizing, yet items vary so much between suppliers that a blanket rule fails. The reliable method is to open each listing's size chart, compare the garment measurements to your own, and skim reviews for that specific item before deciding.",
-  },
-  {
     q: 'Does Shein run small?',
-    a: "Generally yes. Shein sizes are built on Asian-influenced blocks that tend to measure smaller than the same US letter or number size, particularly in the bust, hips, and sleeve length. Many US and European shoppers find they need one size up from their usual, sometimes two in fitted styles.",
+    a: "There's no single Shein fit to run small or large. Each listing comes from a different supplier with its own garment measurements, and the Body Chart Shein attaches is a template that doesn't describe the garment — on one dress the body band is 11–17 cm larger than the dress itself. Compare the Product Chart (garment measurements) to a piece you own; ignore the Body Chart.",
   },
   {
-    q: 'Why is Shein sizing so inconsistent?',
-    a: "Shein aggregates thousands of items from many different manufacturers, and each supplier drafts its own patterns. There's no single house fit block the way a traditional brand has, so a medium from one listing and a medium from another can differ noticeably. That's why per-item measurements matter more here than anywhere else.",
+    q: 'Is the Shein size chart accurate?',
+    a: "The Product Chart is Shein's own measurement of the garment, flat, with a stated error of 1–2 cm. The Body Chart is not product-specific: the same men's table appears on a sweater and on jeans, and the women's plus table is a fixed ladder of 6-cm bands. Trust the first, not the second.",
   },
   {
-    q: 'How do I use Shein garment measurements?',
-    a: "Each product page lists the actual garment's measurements by size. Lay a similar item you love flat, measure it, and match those numbers to the listing. This is far more reliable than converting your body measurements. Pay special attention to bust and hip on fitted pieces and to total length on dresses.",
+    q: 'What does “true to size” mean on Shein?',
+    a: "It's the share of reviewers who said the item fit as expected — not a measurement. Shein publishes the reviewers' own figures underneath, and on item after item the same size is called true to size by people 20 to 40 cm apart in bust or waist. Read the buyer table and find someone built like you, rather than trusting the percentage.",
   },
   {
-    q: 'Is Shein Curve true to size?',
-    a: "Shoppers commonly report Shein Curve fits more predictably than the core range because it's graded for curvier proportions rather than scaled up from straight sizes. It still inherits Shein's supplier-to-supplier variation, though, so check the measurements table and reviews on every Curve listing too.",
+    q: 'Why is there no size 8 or 10, only 8/10?',
+    a: "Shein sells one garment labelled 8/10 (L) in its regular women's range, and many items stop at 12 or 14. Plus sizes run separately as 0XL–5XL (US 12–22) on a different ladder.",
+  },
+  {
+    q: 'How do Shein bra sizes work?',
+    a: "By alpha size only. A Shein bra lists a garment under-bust band and a length per size (0XL–5XL on the one we captured) and no cup size at all. The same 0XL is US 10 on a bra and US 12 on a dress.",
+  },
+  {
+    q: 'How should I pick a Shein shoe size?',
+    a: "Measure your foot length in cm and match it to the Product Chart's foot length column, then buy the EU size. The US labels have gaps (EU 39 = US 8, 40 = 9, 42 = 10.5), so a US 7.5 or 8.5 often doesn't exist.",
   },
 ];
 
 const related = [
-  { href: '/size-guides/asos-size-chart-fit-guide/', label: 'ASOS size chart & fit guide' },
-  { href: '/size-guides/mango-size-chart-fit-guide/', label: 'Mango size chart & fit guide' },
-  { href: '/blog/how-to-shop-online-between-sizes/', label: 'How to shop online when you fall between sizes' },
+  { href: '/size-guides/asos-size-chart-fit-guide/', label: 'ASOS size guide (what the tables actually contain)' },
+  { href: '/size-guides/zara/', label: 'Zara size guide (why there is no chart)' },
+  { href: '/blog/why-the-same-size-fits-differently/', label: 'Why the same size fits differently across brands' },
+  { href: '/how-to-measure/', label: 'How to measure yourself' },
 ];
 ---
 
 <BrandGuide
   brandKey="shein"
   brand="Shein"
-  title="Shein Size Chart & Fit Guide: Does It Run Small?"
-  description="Shein tends to run small and varies item to item, so check each listing's garment measurements and reviews. Conversion charts, fit notes, and FAQ."
+  title="Shein Size Chart & Fit Guide: What the Three Tables Really Say | Attirel"
+  description="Shein’s Body Chart is a template that appears identically on unrelated garments and sits 11–17 cm off the Product Chart beside it; its “true to size” buyer tables put the same size on people 40 cm apart. What to read instead, from Shein’s own pages."
+  h1="Shein Size Chart & Fit Guide"
+  standardCharts={false}
+  chartsHeading="Shein’s tables, as published"
+  typicalCharts={charts}
   fitSections={fitSections}
+  fitSectionsHeading="How Shein’s size guide actually works"
   faqs={faqs}
   related={related}
+  breadcrumbs
 >
   <Fragment slot="verdict">
-    <strong>Shein tends to run small — and, more importantly, inconsistently.</strong> Its
-    Asian-influenced size blocks commonly measure a size below US equivalents, but because items
-    come from many different suppliers, no single rule holds across the catalog. The universal
-    advice: check the garment measurements and reviews on every individual listing before you order.
+    <p>
+      Shein has no size chart in the sense the other guides here use the phrase. Each listing
+      carries a Product Chart (the garment, ±1–2 cm by Shein's own note), a Body Chart that is a
+      site-wide template unrelated to the garment, and a buyer table in which the same size is
+      "true to size" for people 20–40 cm apart. The garment measurements are real and are the
+      only thing to shop by. The rest is noise Shein publishes itself.
+    </p>
+  </Fragment>
+  <Fragment slot="method">
+    <ol class="mt-3 list-decimal space-y-2 pl-5">
+      <li>
+        <strong>Measure a garment you own that fits</strong>, flat: bust or chest armpit to
+        armpit, waist edge to edge, hip at the widest. Shein's Product Chart is measured the
+        same way, so compare like with like. Our <a href="/how-to-measure/" class={linkClass}
+          >measuring guide</a
+        > covers body measurements; for Shein, a tape on a shirt beats a tape on you.
+      </li>
+      <li>
+        <strong>Open the Product Chart, switch to CM, ignore the Body Chart.</strong> Allow for
+        Shein's 1–2 cm error and the Fit Type / Stretch sliders above the table.
+      </li>
+      <li>
+        <strong>Scroll the buyer table for someone built like you</strong> and see what they
+        bought. Skip the percentage.
+      </li>
+      <li>
+        <strong>Shoes: foot length in cm → EU size.</strong> US labels have gaps.
+      </li>
+    </ol>
+  </Fragment>
+  <Fragment slot="charts-intro">
+    <p class="mt-3 leading-relaxed text-ink/85">
+      Everything below was transcribed on 26 November 2026 from the Size Guide modals on twelve
+      <AffLink brand="shein" href="https://us.shein.com/">us.shein.com</AffLink> product pages —
+      men's sweater and cargo jeans; women's cardigan, striped top, knit top, baggy jeans, three
+      dresses, a plus bodycon dress, a bra and a pair of pumps — in Shein's cm view. Buyer rows are
+      reproduced as Shein lists them. Shein isn't in <a href="https://www.attirel.ai/size-check"
+        class={linkClass}>Attirel's size check</a
+      >: there is no brand chart to check against.
+    </p>
   </Fragment>
   <Fragment slot="tips">
-    <li><strong>Measure a garment, not your body:</strong> lay a favorite similar piece flat and match its numbers to the listing's size table; it beats any conversion chart.</li>
-    <li><strong>Read recent reviews first:</strong> reviewer photos and "runs small/true/large" notes on the specific item are the closest thing Shein has to a reliable size guide.</li>
-    <li><strong>Give fitted styles extra room:</strong> bodycon and non-stretch woven pieces are the most commonly reported tight fits, so consider a size up there even when knits fit true.</li>
-    <li><strong>Shop Curve in Curve sizes:</strong> the plus range is graded for curvier proportions, and shoppers tend to find it more predictable than sizing up in the main line.</li>
+    <li><strong>Product Chart only.</strong> It's the garment; the Body Chart is a template.</li>
+    <li><strong>Compare to clothes, not to your body.</strong> Flat garment measurements, ±1–2 cm.</li>
+    <li><strong>"90% true to size" is a vibe, not a fit.</strong> Read the buyer rows.</li>
+    <li><strong>8/10 is one size.</strong> And 16 often doesn't exist; plus starts at 0XL.</li>
+    <li><strong>Bras have no cup.</strong> Alpha only, band in cm.</li>
+    <li><strong>Shoes by EU and cm.</strong> US 7.5 / 8.5 / 10 may be missing.</li>
   </Fragment>
 </BrandGuide>

@@ -1,70 +1,215 @@
 ---
 import BrandGuide from '../../components/BrandGuide.astro';
+import AffLink from '../../components/AffLink.astro';
+import type { ConversionTable } from '../../config/sizeConversions';
+
+const linkClass =
+  'font-semibold text-plum underline decoration-plum/40 underline-offset-2 hover:decoration-plum';
 
 const fitSections = [
   {
-    category: 'ASOS DESIGN tops & dresses',
-    text: "ASOS's own label is cut on a standard UK size block, and tops and dresses tend to fit true to that chart for most shoppers. Trend-led pieces are the wildcard: styles described as oversized, slouchy, or shrunken are cut that way on purpose, so the product description and the model's listed size matter as much as the chart. When a listing shows exact garment measurements, those beat the generic letter size every time.",
+    category: 'ASOS DESIGN publishes conversions, not measurements',
+    text: [
+      `We opened the Size Guide on nine asos.com product pages — ASOS DESIGN main line, Curve and Petite, a Reclaimed Vintage shirt, and third-party Vero Moda, Hollister and Jack &amp; Jones. On every ASOS DESIGN page the drawer leads with <strong>International Conversions</strong>: UK → US (UK − 4), EU/FR/DE/ES/IT (UK + 28; IT + 32), AU (= UK). For jeans it is the same W×× L×× label repeated across twelve country columns. That tells you a UK 12 is a US 8. It does not tell you what a UK 12 measures.`,
+      `Where a <strong>Body Measurements</strong> section exists on an ASOS DESIGN page it is either empty or wrong, as the next two findings show. The widely repeated claim that ASOS DESIGN "fits true to a standard UK block" has no ASOS figures behind it. ASOS's own fit signal is the <em>Fit meter</em> in reviews (Runs Small ↔ Runs Large, from verified buyers) and the Fit Assistant, which asks for your height, weight and the size you wear in other brands.`,
+    ],
   },
   {
-    category: 'ASOS DESIGN bottoms & denim',
-    text: "Jeans and trousers under the ASOS DESIGN label generally track the UK chart, with stretch styles feeling more forgiving than rigid ones. The Tall, Petite, and Curve ranges share the same width sizing but change lengths, rises, and proportions. Picking the right line for your height and shape first, then your usual size, tends to work better than sizing up or down within the main range.",
+    category: 'A body-measurement table that is 16/18 blank',
+    text: [
+      `ASOS DESIGN Petite straight-leg jeans ship a Body Measurements table with columns Bust / Low Hip / Waist and rows W23–W34 in two lengths — eighteen rows. <strong>Sixteen of them are empty.</strong> Only W24 L26 and W24 L28 carry numbers: bust 81, low hip 86, waist 62 cm, identical for both inseams. The table also leads with a bust column on a pair of jeans. We've left it exactly as published.`,
+    ],
   },
   {
-    category: 'Third-party brands',
-    text: "This is where ASOS sizing gets complicated: the marketplace stocks over 850 brands, and each one fits to its own block. The size dropdown converts labels for you, but a Nike medium bought through ASOS still fits like Nike, and a Bershka medium fits like Bershka. Many shoppers check the specific brand's fit reputation (or the reviews on that exact product) before trusting a conversion.",
+    category: 'A bra chart whose "Bust" never changes with cup',
+    text: [
+      `The ASOS DESIGN Curve lingerie drawer is a UK → US/EU/FR/ES/IT/AU conversion grid, bands 28–44, cups A–HH, with one cm column headed <strong>Bust</strong> under "Body Measurements". That column reads 68 for a 28A and 68 for a 28HH; 83 for every 34; 110.5 for every 44. A bust measurement that is the same across twelve cup sizes isn't a bust measurement. The figures sit about 3 cm under each band label in cm (34 in = 86.4; ASOS 83), which looks like an under-bust figure with the wrong header — but ASOS says "Bust", and a shopper with a 36-inch bust reading it literally would be sent to a 36 band.`,
+      `The conversion half of that grid is useful, and it is where US shoppers get caught: UK and US cups agree only to D. UK DD = US DD/E, UK E = US DDD/F, then UK F = US G, FF = H, G = I, GG = J, H = K, HH = L. A UK 34G at ASOS is a US 34I. One row-level error too: in the UK 34 row the AU column switches from AU 12 to AU 10 at cups G–HH.`,
+    ],
+  },
+  {
+    category: 'The only real body charts belong to other labels — and one has a hole',
+    text: [
+      `Across those nine pages, two complete body charts appeared. <strong>Vero Moda Petite</strong> (a third-party brand) lists 2XS bust 80 / waist 61 / hip 86 through XXL 112 / 93 / 118 in cm — Vero Moda's chart, not ASOS's. <strong>Reclaimed Vintage</strong>, an ASOS-owned label, lists a men's chart XS 91 / 76 through XL 112 / 97 in 5-cm steps, then 2XL as a range (117–122 / 102–107), then 3XL at <strong>137–142 / 112–117</strong>: the waist keeps the 5-cm step and the chest jumps 15. Either 3XL chest should read 127–132 or a size is missing. Published as is.`,
+      `Third-party brands on ASOS use their own charts (Hollister's Size Guide link opens Hollister's). A Nike medium bought through ASOS still fits like Nike.`,
+    ],
+  },
+  {
+    category: 'Jeans: labels converted to themselves',
+    text: [
+      `The Jack &amp; Jones jeans drawer lists W26–W56 × L30–L38 with every country column reading the same W×× L×× (US drops the W). Beneath it is a second table of bare waist numbers 28–56 repeated identically in every column. Two rows are out of order (W34 L36/L38 filed after W35; W50 runs L32, L34, L30, L36). There are no waist or hip centimetres on the page. It's a generated table, and it converts nothing.`,
+    ],
+  },
+];
+
+const charts: ConversionTable[] = [
+  {
+    heading: 'ASOS DESIGN women’s — the conversion ASOS publishes',
+    note: 'From Curve, Petite and main-line pages, captured 26 November 2026. US = UK − 4; EU/FR/DE/ES = UK + 28; IT = UK + 32; AU = UK. No body measurements accompany it.',
+    minWidth: 520,
+    headers: ['UK', 'US', 'EU', 'IT', 'AU'],
+    rows: [
+      ['2', '00', '30', '34', '2'],
+      ['4', '0', '32', '36', '4'],
+      ['6', '2', '34', '38', '6'],
+      ['8', '4', '36', '40', '8'],
+      ['10', '6', '38', '42', '10'],
+      ['12', '8', '40', '44', '12'],
+      ['14', '10', '42', '46', '14'],
+      ['16', '12', '44', '48', '16'],
+      ['18', '14', '46', '50', '18'],
+      ['22', '18', '50', '54', '22'],
+      ['26', '22', '54', '58', '26'],
+      ['30', '26', '58', '62', '30'],
+    ],
+  },
+  {
+    heading: 'ASOS bras — UK to US cup, from the Curve lingerie drawer',
+    note: 'Bands match (UK 34 = US 34). Cups diverge above D. The cm column ASOS heads “Bust” is also shown: one value per band, identical at every cup.',
+    noteAfter: true,
+    minWidth: 600,
+    headers: ['UK cup', 'US cup', 'EU cup', '', 'UK band', 'ASOS “Bust” cm'],
+    rows: [
+      ['A–D', 'A–D', 'A–D', '', '28', '68'],
+      ['DD', 'DD / E', 'E', '', '30', '73'],
+      ['E', 'DDD / F', 'F', '', '32', '78'],
+      ['F', 'G', 'G', '', '34', '83'],
+      ['FF', 'H', 'H', '', '36', '88'],
+      ['G', 'I', 'J', '', '38', '93'],
+      ['GG', 'J', 'K', '', '40', '98'],
+      ['H', 'K', 'L', '', '42', '103'],
+      ['HH', 'L', 'M', '', '44', '110.5'],
+    ],
+  },
+  {
+    heading: 'Reclaimed Vintage men’s body chart (cm) — ASOS-owned label',
+    note: 'Note the 3XL chest: 15 cm above 2XL on a 5-cm ladder. Published as shown.',
+    noteAfter: true,
+    minWidth: 420,
+    headers: ['Size', 'Chest', 'Waist'],
+    rows: [
+      ['XS', '91', '76'],
+      ['S', '97', '81'],
+      ['M', '102', '86'],
+      ['L', '107', '91'],
+      ['XL', '112', '97'],
+      ['2XL', '117–122', '102–107'],
+      ['3XL', '137–142', '112–117'],
+    ],
+  },
+  {
+    heading: 'Vero Moda Petite body chart (cm) — third-party brand on ASOS',
+    note: 'Vero Moda’s own figures as shown in the ASOS drawer. XXL converts to “2XL” in every system rather than a number.',
+    minWidth: 520,
+    headers: ['Size', 'Bust', 'Waist', 'Hip', 'US', 'UK', 'EU'],
+    rows: [
+      ['2XS', '80', '61', '86', '0', '4', '32'],
+      ['XS', '84', '65', '90', '2', '6', '34'],
+      ['S', '88', '69', '94', '4', '8', '36'],
+      ['M', '92', '73', '98', '6', '10', '38'],
+      ['L', '98', '79', '104', '8', '12', '40'],
+      ['XL', '105', '86', '111', '10', '14', '42'],
+      ['XXL', '112', '93', '118', '2XL', '2XL', '2XL'],
+    ],
   },
 ];
 
 const faqs = [
   {
-    q: 'Is ASOS sizing UK or US?',
-    a: "ASOS sizes UK-first, and the site converts to your region at checkout. For women's clothing the usual conversion is US size = UK size minus 4 (a UK 12 displays as a US 8), while EU sizes run UK plus 28. If you shop the US site you'll mostly see US labels, but the underlying fit block is British.",
-  },
-  {
     q: 'Does ASOS run small?',
-    a: "ASOS DESIGN itself tends to fit true to a standard UK chart, so most shoppers can order their usual size in own-brand pieces. Reports of ASOS running small usually trace back to a third-party brand with its own tighter block, or a deliberately fitted trend style; check whose label is actually on the garment before adjusting.",
+    a: "ASOS can't run small or large as a brand, because ASOS DESIGN publishes no body measurements to run against — its size guide is a UK/US/EU label conversion. The one body table we found on an ASOS DESIGN page had 16 of 18 rows blank. Use the review Fit meter on the specific item, or the Fit Assistant, and for third-party brands use that brand's own chart.",
   },
   {
-    q: 'How do ASOS Tall, Petite, and Curve sizes work?',
-    a: "They keep the same numeric width sizing as the main range but re-proportion the garment. Tall adds length in sleeves, torsos, and legs; Petite shortens them; Curve is drafted for fuller figures rather than simply scaled up. The common advice is to choose the line that matches your height and shape, then order the size you normally wear.",
+    q: 'What is my US size at ASOS?',
+    a: "UK minus 4 for women: UK 8 is US 4, UK 12 is US 8, UK 16 is US 12. EU is UK plus 28. That's the whole of what ASOS DESIGN's chart tells you; it doesn't say what those sizes measure.",
+  },
+  {
+    q: 'How do ASOS bra sizes convert to US?',
+    a: "Bands are the same number. Cups match to D, then UK DD = US DD/E, UK E = US DDD/F, UK F = US G, FF = H, G = I, GG = J, H = K, HH = L. The cm column ASOS labels “Bust” on its bra chart is the same number for every cup at a given band, so don't size a cup from it.",
   },
   {
     q: 'Do all brands on ASOS fit the same?',
-    a: "No, and this trips up a lot of shoppers. ASOS is a marketplace stocking hundreds of labels, from Adidas to Weekday, and each uses its own fit block. The conversion chart standardizes the label, not the garment. Product-page measurements, the 'Fit Assistant' prompts, and reviews for that specific item are more reliable than assuming ASOS-wide consistency.",
+    a: "No. ASOS stocks hundreds of brands and each drawer shows that brand's own tables — Hollister's Size Guide link opens Hollister's chart, Vero Moda publishes a full cm body chart. Shop a third-party brand on ASOS by that brand's sizing, not by the ASOS conversion.",
   },
   {
-    q: "What ASOS size am I if I'm a US 8?",
-    a: "In women's ASOS DESIGN clothing, a US 8 generally corresponds to a UK 12 (EU 40). That said, treat it as a starting point: measure your bust, waist, and hips and compare them against the chart on the product page, since trend cuts and third-party brands can sit looser or slimmer than the conversion implies.",
+    q: 'Is the ASOS size chart accurate?',
+    a: "The conversions are internally consistent. The body-measurement layer is not: a Petite jeans table with one populated row out of eighteen, a bra chart whose “Bust” figure never changes with cup, and a Reclaimed Vintage men's chart that jumps 15 cm in chest between 2XL and 3XL while the waist steps 5. We've left every cell as ASOS prints it.",
+  },
+  {
+    q: 'What is the ASOS Fit Assistant?',
+    a: "A per-item recommender that asks your height, weight, age and what size you wear in other brands, then suggests a size. It's ASOS's substitute for a measurement chart. The review Fit meter (Runs Small to Runs Large, from verified purchasers) is the other signal ASOS gives you.",
   },
 ];
 
 const related = [
-  { href: '/size-guides/shein-size-chart-fit-guide/', label: 'Shein size chart & fit guide' },
-  { href: '/size-guides/uniqlo-size-chart-fit-guide/', label: 'Uniqlo size chart & fit guide' },
+  { href: '/size-guides/shein-size-chart-fit-guide/', label: 'Shein size guide (what the three tables really say)' },
+  { href: '/size-guides/zara/', label: 'Zara size guide (why there is no chart)' },
   { href: '/blog/why-the-same-size-fits-differently/', label: 'Why the same size fits differently across brands' },
+  { href: '/how-to-measure/', label: 'How to measure yourself' },
 ];
 ---
 
 <BrandGuide
   brandKey="asos"
   brand="ASOS"
-  title="ASOS Size Chart & Fit Guide: Does It Run Small?"
-  description="ASOS DESIGN tends to run true to a UK size block, but the 850+ other brands ASOS stocks each fit their own way. UK/US/EU conversions and sizing FAQ."
+  title="ASOS Size Chart & Fit Guide: Conversions, a Blank Table and a Bra Chart That Isn’t | Attirel"
+  description="ASOS DESIGN’s size guide is a UK/US/EU label conversion with no body measurements behind it — the one body table we found is 16/18 blank and its bra chart’s “Bust” column never changes with cup. UK-to-US cup conversion, what third-party brands publish, and what to use instead."
+  h1="ASOS Size Chart & Fit Guide"
+  standardCharts={false}
+  chartsHeading="ASOS’s tables, as published"
+  typicalCharts={charts}
   fitSections={fitSections}
+  fitSectionsHeading="What is actually in the ASOS size guide"
   faqs={faqs}
   related={related}
+  breadcrumbs
 >
   <Fragment slot="verdict">
-    <strong>ASOS DESIGN tends to run true to size on a standard UK block</strong>, so own-brand
-    pieces in your usual size are a safe starting point. The complication is everything else:
-    ASOS stocks 850+ third-party brands that each fit their own way, so the brand name on the
-    garment matters more than the ASOS chart. Use the per-product measurements when listed.
+    <p>
+      ASOS DESIGN does not publish a body-measurement size chart. Its Size Guide converts UK
+      labels to US and EU (US = UK − 4) and stops there; where a Body Measurements section
+      appears it is mostly empty or mislabelled. The only complete body charts on asos.com belong
+      to other labels. Size ASOS DESIGN by the item's review Fit meter or the Fit Assistant, and
+      size third-party brands by their own charts.
+    </p>
+  </Fragment>
+  <Fragment slot="method">
+    <ol class="mt-3 list-decimal space-y-2 pl-5">
+      <li>
+        <strong>Check whose label is on the garment.</strong> Third-party brand → that brand's
+        chart (the drawer shows it). ASOS DESIGN, Curve, Petite, Tall → steps 2–4.
+      </li>
+      <li>
+        <strong>Convert your UK size, don't measure for it:</strong> US = UK − 4, EU = UK + 28.
+        There are no measurements to compare against.
+      </li>
+      <li>
+        <strong>Read the review Fit meter</strong> on that item (Runs Small ↔ Runs Large) and
+        run the Fit Assistant if you're between sizes.
+      </li>
+      <li>
+        <strong>Bras: convert the cup above D.</strong> UK F = US G, GG = J, HH = L. Don't use
+        the "Bust" cm column.
+      </li>
+    </ol>
+  </Fragment>
+  <Fragment slot="charts-intro">
+    <p class="mt-3 leading-relaxed text-ink/85">
+      Transcribed on 26 November 2026 from the Size Guide drawers on nine
+      <AffLink brand="asos" href="https://www.asos.com/us/">asos.com</AffLink> product pages: ASOS
+      DESIGN Curve shirt, Curve dress, Curve lingerie, Petite dress, Petite jeans, a main-line dress
+      and jeans; Reclaimed Vintage shirt; Vero Moda Petite tee; Hollister top; Jack &amp; Jones
+      jeans. ASOS isn't in <a href="https://www.attirel.ai/size-check" class={linkClass}
+        >Attirel's size check</a
+      >: ASOS DESIGN publishes no chart to check against.
+    </p>
   </Fragment>
   <Fragment slot="tips">
-    <li><strong>Think UK-first:</strong> the fit block is British even when the label shows your local size, so double-check conversions if you usually shop US or EU charts.</li>
-    <li><strong>Identify the actual brand:</strong> only ASOS DESIGN follows the ASOS chart; third-party items fit to their maker's block, whatever the dropdown says.</li>
-    <li><strong>Pick your line before your size:</strong> Tall, Petite, and Curve adjust proportions, which solves length problems that sizing up or down never will.</li>
-    <li><strong>Read the style cues:</strong> words like oversized or bodycon describe an intentional cut, so compare the model's listed size to see how it wears.</li>
+    <li><strong>UK − 4 = US.</strong> That is the ASOS chart, in full.</li>
+    <li><strong>Whose label?</strong> Third-party brands fit like themselves.</li>
+    <li><strong>Fit meter &gt; size chart.</strong> It's the only item-level signal.</li>
+    <li><strong>Bra cups shift above D.</strong> UK 34G is US 34I.</li>
+    <li><strong>Ignore "Bust" on the bra chart.</strong> Same number for every cup.</li>
+    <li><strong>Reclaimed Vintage 3XL:</strong> 15 cm above 2XL. Don't assume the chart.</li>
   </Fragment>
 </BrandGuide>
