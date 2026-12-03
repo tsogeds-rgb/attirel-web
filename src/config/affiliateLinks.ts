@@ -86,6 +86,12 @@ export const affiliateLinks: Record<string, RetailerLink> = {
     officialSiteUrl: 'https://shop.mango.com/',
     affiliate: true,
   },
+  victoriassecret: {
+    name: "Victoria's Secret",
+    url: 'https://www.victoriassecret.com/us/',
+    officialSiteUrl: 'https://www.victoriassecret.com/us/',
+    affiliate: false,
+  },
   asos: {
     name: 'ASOS',
     url: 'https://www.asos.com/',
