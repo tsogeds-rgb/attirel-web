@@ -92,6 +92,18 @@ export const affiliateLinks: Record<string, RetailerLink> = {
     officialSiteUrl: 'https://www.victoriassecret.com/us/',
     affiliate: false,
   },
+  hawesandcurtis: {
+    name: 'Hawes & Curtis',
+    url: 'https://www.hawesandcurtis.com/',
+    officialSiteUrl: 'https://www.hawesandcurtis.com/',
+    affiliate: false,
+  },
+  tmlewin: {
+    name: 'T.M. Lewin',
+    url: 'https://www.tmlewin.co.uk/',
+    officialSiteUrl: 'https://www.tmlewin.co.uk/',
+    affiliate: false,
+  },
   asos: {
     name: 'ASOS',
     url: 'https://www.asos.com/',

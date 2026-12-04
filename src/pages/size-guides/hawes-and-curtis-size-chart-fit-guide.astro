@@ -1,0 +1,227 @@
+---
+import BrandGuide from '../../components/BrandGuide.astro';
+import AffLink from '../../components/AffLink.astro';
+import type { ConversionTable } from '../../config/sizeConversions';
+
+const linkClass =
+  'font-semibold text-plum underline decoration-plum/40 underline-offset-2 hover:decoration-plum';
+
+const fitSections = [
+  {
+    category: 'Collar size is your neck plus half an inch',
+    text: [
+      `Hawes &amp; Curtis prints the rule on its How to Measure page: "Start by measuring around your neck. Make sure you add an extra half inch for a comfortable fit." A 15″ neck is a 15.5 collar; a 16½″ neck is a 17. Most shirtmakers leave that half inch unsaid; Hawes &amp; Curtis says it, so the app applies it for you — enter your bare neck and the card returns the collar.`,
+      `Chest is "around your chest at the widest part, directly below the armpits", and waist "at the point where your waist is at its narrowest". Sleeve runs from the top of the centre back, under the collar, over the shoulder to the wrist.`,
+    ],
+  },
+  {
+    category: 'The fit is decided by your chest, not chosen',
+    text: [
+      `This is what makes Hawes &amp; Curtis unusual. Its Dress Shirt Size Guides give a <strong>body</strong> chest and waist band for every collar in each of four fits, and the bands move with the fit. At a 16 collar, Extra Slim fits a 38–40″ chest, Fitted Slim 40–42, Slim 41–43 and Classic 43–45. So the same man is not "a 16 in whichever fit he likes": with a 42″ chest he is a 16 Fitted Slim or Slim, and with a 44″ chest a 16 Classic. Pick the fit whose chest band holds your measurement, then check the waist band.`,
+      `The four ladders also cover different collars. Extra Slim runs 14.5–17 only; Fitted Slim and Slim run 14.5–18; Classic starts at 15.5 and runs to 20, with 19 and 20 as 3″ chest bands (54–57, 58–61). A 19 collar is Classic Fit or nothing.`,
+    ],
+  },
+  {
+    category: 'Classic is narrow between chest and waist',
+    text: [
+      `In the slim fits the waist band sits 4–5″ under the chest band (Slim 16: chest 41–43, waist 37–39). In Classic it sits just 1″ under (Classic 16: chest 43–45, waist 42–44). Classic is cut for a straighter torso, not merely a larger one; a man with a 44″ chest and a 38″ waist is a Classic by chest and a Slim by waist, and the app scores both so the card can say which band is off.`,
+    ],
+  },
+  {
+    category: 'Trust the inch tables; the centimetre tables have two typos',
+    text: [
+      `Hawes &amp; Curtis is a UK inch-sized shirtmaker and the inch guide is the native one. The centimetre version is a conversion, and two cells are wrong as published: Fitted Slim 39/40 chest reads "91–102" where 38–40″ converts to 97–102, and Extra Slim 40/41 waist reads "96–91" (the digits of 86–91 transposed). The centimetre back-length row for Fitted Slim is also a smoothed 79–86 ladder that doesn't match the inch row. Attirel loads the inch figures and converts them itself.`,
+    ],
+  },
+  {
+    category: 'Suits are published as garment measurements only',
+    text: [
+      `The suit-jacket size guides list chest width, waist width, shoulder, sleeve and jacket length — all measurements of the jacket, not the body — in Short (under 5′8″), Regular and Long heights. A size 40 is a 110 cm garment chest in Tailored Italian Fit, 111.4 in Classic and 107 in Slim: the fits differ by 3–4 cm of ease at the same label, and no page ties the label to a body chest. The app doesn't guess one, so suits aren't sized in Attirel; the tables below are for comparing fits once you know your jacket size elsewhere.`,
+      `The women's shirts work the same way: the size guide on a boutique shirt gives a garment bust (83 cm at UK 6, 128 at UK 22), shoulder, sleeve and back length, with no body chart. US labels are UK minus 4.`,
+    ],
+  },
+];
+
+const charts: ConversionTable[] = [
+  {
+    heading: 'Dress shirts — Slim Fit (inches, body measurements)',
+    note: '“To fit chest” and “to fit waist” are your body; back length and sleeves are the shirt. Captured 3 December 2026.',
+    minWidth: 720,
+    headers: ['Collar', '14.5', '15', '15.5', '16', '16.5', '17', '17.5', '18'],
+    rows: [
+      ['To fit chest', '35–37', '37–39', '39–41', '41–43', '43–45', '45–47', '47–49', '49–51'],
+      ['To fit waist', '31–33', '33–35', '35–37', '37–39', '39–41', '41–43', '43–45', '45–47'],
+      ['Back length', '30', '30', '31', '31.5', '31.5', '32', '32', '33'],
+      ['Sleeve, regular', '33', '33', '35', '36', '36', '36', '37', '37'],
+    ],
+  },
+  {
+    heading: 'Dress shirts — Fitted Slim (inches)',
+    minWidth: 720,
+    headers: ['Collar', '14.5', '15', '15.5', '16', '16.5', '17', '17.5', '18'],
+    rows: [
+      ['To fit chest', '34–36', '36–38', '38–40', '40–42', '42–44', '44–46', '46–48', '48–50'],
+      ['To fit waist', '29–31', '31–33', '33–35', '35–37', '37–39', '39–41', '41–43', '43–45'],
+      ['Back length', '31', '31', '32', '32', '33', '33', '33', '34'],
+      ['Sleeve, regular', '33', '33', '35', '34', '34', '36', '37', '37'],
+    ],
+  },
+  {
+    heading: 'Dress shirts — Extra Slim Fit (inches)',
+    note: 'Extra Slim stops at collar 17.',
+    minWidth: 600,
+    headers: ['Collar', '14.5', '15', '15.5', '16', '16.5', '17'],
+    rows: [
+      ['To fit chest', '32–34', '34–36', '36–38', '38–40', '40–42', '42–44'],
+      ['To fit waist', '27–30', '30–32', '32–34', '34–36', '36–38', '38–40'],
+      ['Back length', '30', '30', '31', '31.5', '31.5', '32'],
+      ['Sleeve, regular', '33', '35', '35', '36', '36', '37'],
+    ],
+  },
+  {
+    heading: 'Dress shirts — Classic Fit (inches)',
+    note: 'Classic starts at collar 15.5. Chest and waist bands sit only an inch apart; 19 and 20 are 3″ bands.',
+    noteAfter: true,
+    minWidth: 720,
+    headers: ['Collar', '15.5', '16', '16.5', '17', '17.5', '18', '19', '20'],
+    rows: [
+      ['To fit chest', '41–43', '43–45', '45–47', '47–49', '49–51', '51–53', '54–57', '58–61'],
+      ['To fit waist', '40–42', '42–44', '44–46', '46–48', '48–50', '50–52', '53–56', '57–60'],
+      ['Back length', '32', '32.5', '32.5', '33.5', '33.5', '33.5', '34', '34'],
+      ['Sleeve, regular', '35', '36', '36', '36', '36', '36', '38', '38'],
+    ],
+  },
+  {
+    heading: 'Which fit holds your chest, at collar 16',
+    note: 'The same collar, four body-chest bands. Read down to the band that holds your chest.',
+    minWidth: 420,
+    headers: ['Fit', 'To fit chest', 'To fit waist'],
+    rows: [
+      ['Extra Slim Fit', '38–40', '34–36'],
+      ['Fitted Slim', '40–42', '35–37'],
+      ['Slim Fit', '41–43', '37–39'],
+      ['Classic Fit', '43–45', '42–44'],
+    ],
+  },
+  {
+    heading: 'Suit jackets — garment chest by fit (cm, Regular height)',
+    note: 'Garment measurements from the per-product size guides; no body chest is published. Shown for comparing fits, not for sizing.',
+    noteAfter: true,
+    minWidth: 560,
+    headers: ['Jacket size', '36', '38', '40', '42', '44', '46', '48', '50'],
+    rows: [
+      ['Tailored Italian Fit, chest', '100', '105', '110', '115', '120', '125', '130', '135'],
+      ['Classic Fit, chest', '–', '–', '111.4', '116', '120.6', '125', '129.6', '134'],
+      ['Slim Fit, chest', '97', '102', '107', '112', '117', '122', '127', '–'],
+      ['Slim Fit, waist', '88', '93', '98', '103', '108', '113', '118', '–'],
+    ],
+  },
+  {
+    heading: 'Men’s shoes — conversion only',
+    note: 'The shoe size guide converts between countries and gives no foot length, so shoes aren’t sized in the app.',
+    minWidth: 600,
+    headers: ['UK', '6', '7', '8', '9', '10', '11', '12', '13'],
+    rows: [
+      ['EU', '39.5', '40.5', '42', '43', '44.5', '46', '47', '48.5'],
+      ['US', '7', '8', '9', '10', '11', '12', '13', '13.5'],
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: 'How do I find my Hawes & Curtis collar size?',
+    a: "Measure around your bare neck and add half an inch — that is the brand's own instruction. A 15½″ neck is a 16 collar. In Attirel, enter the bare neck; the app adds the half inch for Hawes & Curtis and leaves it off for brands that don't state one.",
+  },
+  {
+    q: 'Which Hawes & Curtis shirt fit should I choose?',
+    a: "The one whose 'to fit chest' band holds your chest at your collar. At a 16 collar: 38–40″ is Extra Slim, 40–42 Fitted Slim, 41–43 Slim, 43–45 Classic. Then check the waist band — Classic's waist sits only an inch under its chest, the slim fits 4–5″ under.",
+  },
+  {
+    q: 'Does Hawes & Curtis run small?',
+    a: "Not by its own guide: a 16 Slim is cut for a 41–43″ chest, which is roomier than most 'slim' labels. What catches people is picking a fit by name instead of by chest band. The bands touch (39–41, then 41–43), so a 41″ chest lands on the lower collar's band; go up a collar if the fit feels tight across the chest.",
+  },
+  {
+    q: 'What is the difference between Extra Slim, Fitted Slim and Slim?',
+    a: "About an inch of body chest each at the same collar: Extra Slim 38–40, Fitted Slim 40–42, Slim 41–43 at collar 16. Extra Slim stops at collar 17; the other two run to 18. Classic is a different shape again — a straighter torso with the waist band an inch under the chest band.",
+  },
+  {
+    q: 'Can Attirel size a Hawes & Curtis suit?',
+    a: "No. The suit guides give the jacket's own chest width, waist width and lengths — garment figures — and never say which body chest a size 40 is for. The three fits differ by 3–4 cm of ease at the same label, so a body figure can't be read back. Dress shirts are sized; suits, women's shirts and shoes are guide-only.",
+  },
+  {
+    q: 'Are Hawes & Curtis sizes UK or US?',
+    a: "UK inch sizing throughout: collars in inches, jackets by chest inch, trousers by waist inch. Those read the same as US men's sizes. Women's shirts are labelled in UK sizes with the US equivalent (UK 6 = US 2, UK 14 = US 10) on the selector.",
+  },
+];
+
+const related = [
+  { href: '/size-guides/tm-lewin-size-chart-fit-guide/', label: 'T.M. Lewin size chart & fit guide (collar-sized shirts)' },
+  { href: '/size-guides/uniqlo-size-chart-fit-guide/', label: 'Uniqlo size chart & fit guide' },
+  { href: '/size-guides/levis-size-chart-fit-guide/', label: 'Levi’s size chart & fit guide' },
+  { href: '/how-to-measure/', label: 'How to measure yourself' },
+];
+---
+
+<BrandGuide
+  brandKey="hawesandcurtis"
+  brand="Hawes & Curtis"
+  title="Hawes & Curtis Size Chart & Fit Guide: Collar, Four Shirt Fits by Chest, Suits | Attirel"
+  description="Hawes & Curtis collar = neck + ½″, and the four dress-shirt fits are decided by your chest band, not chosen. Every fit’s to-fit chest and waist per collar, the two centimetre typos, and why suits are garment-only."
+  h1="Hawes & Curtis Size Chart & Fit Guide"
+  standardCharts={false}
+  chartsHeading="Hawes & Curtis’s charts, as published"
+  typicalCharts={charts}
+  fitSections={fitSections}
+  fitSectionsHeading="How Hawes & Curtis sizing actually works"
+  faqs={faqs}
+  related={related}
+  breadcrumbs
+>
+  <Fragment slot="verdict">
+    <p>
+      Hawes &amp; Curtis sizes dress shirts by collar — your neck plus the half inch the brand
+      tells you to add — and then by chest: each of its four fits publishes a body chest and
+      waist band for every collar, and the bands shift by fit, so a 16 with a 42″ chest is a
+      Fitted Slim or Slim and a 16 with a 44″ chest is a Classic. The app reads neck, chest and
+      waist and names collar and fit together. Suits, women's shirts and shoes are published as
+      garment measurements or conversions only.
+    </p>
+  </Fragment>
+  <Fragment slot="method">
+    <ol class="mt-3 list-decimal space-y-2 pl-5">
+      <li>
+        <strong>Measure your bare neck, chest and waist.</strong> Neck at the base where a collar
+        sits; chest at the widest point under the arms; waist at the narrowest. Our
+        <a href="/how-to-measure/" class={linkClass}>measuring guide</a> shows each.
+      </li>
+      <li><strong>Collar = neck + ½″</strong>, the brand's rule. 15½″ → 16.</li>
+      <li>
+        <strong>Find the fit whose chest band holds you at that collar</strong> — Extra Slim,
+        Fitted Slim, Slim or Classic. Then check its waist band.
+      </li>
+      <li>
+        <strong>Pick a sleeve length</strong> from the shirt's own table (Short / Regular / Long
+        where offered); it isn't a body measurement.
+      </li>
+    </ol>
+  </Fragment>
+  <Fragment slot="charts-intro">
+    <p class="mt-3 leading-relaxed text-ink/85">
+      Every figure below is Hawes &amp; Curtis's own, transcribed on 3 December 2026 from the
+      Dress Shirt Size Guides, How to Measure page and per-product size guides on
+      <AffLink brand="hawesandcurtis" href="https://www.hawesandcurtis.com/">hawesandcurtis.com</AffLink>
+      (US storefront). Inch-native. The dress-shirt figures are what
+      <a href="https://www.attirel.ai/size-check" class={linkClass}>Attirel's size check</a>
+      reads when it names your Hawes &amp; Curtis collar and fit.
+    </p>
+  </Fragment>
+  <Fragment slot="tips">
+    <li><strong>Add half an inch to your neck.</strong> The brand says so; the app does it.</li>
+    <li><strong>Fit by chest band, not by name.</strong> At 16: 38–40 Extra Slim … 43–45 Classic.</li>
+    <li><strong>Classic’s waist is an inch under its chest.</strong> Straight torso, not just bigger.</li>
+    <li><strong>Extra Slim ends at 17; Classic starts at 15.5.</strong></li>
+    <li><strong>Read the inch tables.</strong> Two centimetre cells are typos.</li>
+    <li><strong>Suits are garment-only.</strong> Compare fits here; size elsewhere.</li>
+  </Fragment>
+</BrandGuide>

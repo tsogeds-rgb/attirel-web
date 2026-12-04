@@ -1,0 +1,222 @@
+---
+import BrandGuide from '../../components/BrandGuide.astro';
+import AffLink from '../../components/AffLink.astro';
+import type { ConversionTable } from '../../config/sizeConversions';
+
+const linkClass =
+  'font-semibold text-plum underline decoration-plum/40 underline-offset-2 hover:decoration-plum';
+
+const fitSections = [
+  {
+    category: 'Dress shirts are sized by collar, and the fit is a style choice',
+    text: [
+      `T.M. Lewin's four dress-shirt fits — Regular, Slim, Fitted and Super Fitted — share one collar ladder, 14.5 to 18 in half inches, then 19 and 20. The chest and waist printed under each collar are the <strong>shirt's</strong>, not yours: at a 14.5 collar the shirt measures 43″ around the chest in Regular, 41 in Slim, 39.5 in Fitted and 37 in Super Fitted. Each fit is about 2″ trimmer than the one before (Fitted sits 1.5″ under Slim), and no body chest is published for any of them.`,
+      `So the app can tell you your T.M. Lewin collar from your neck, and it does — the collar line on the card — but it can't pick the fit for you, because the brand doesn't say which chest each fit is for. Choose by how much room you like: Regular has roughly 6–8″ of ease over a typical chest at that collar, Super Fitted about 2″.`,
+    ],
+  },
+  {
+    category: 'No half-inch rule here',
+    text: [
+      `Unlike Hawes &amp; Curtis, T.M. Lewin publishes no instruction to add to your neck measurement. The app therefore treats the collar label as the neck it fits: a 15.5″ neck is a 15.5 collar. If you prefer a looser collar, go up a half size; the collar score on the card is tuned so that one half-inch step reads as a real difference.`,
+    ],
+  },
+  {
+    category: 'Polos, T-shirts and knitwear share one body chart; casual shirts don’t',
+    text: [
+      `Polo Shirts, T-Shirts &amp; Casual Jackets give "Your Chest Size" and "Your Waist Size" — body bands — per letter: S 36–38, M 39–41, L 42–44, XL 45–47, XXL 48–50 chest, with waist 6″ under. Men's Knitwear uses exactly the same chest bands and adds an XS at 33–35. That shared ladder is the app's T.M. Lewin top size.`,
+      `The <strong>Casual fit shirt</strong> chart is different: S 35–37, M 38–40, L 41–43, XL 44–46, XXL 47–49 — each letter a size lower than the polo chart. A man who is M in a T.M. Lewin polo (39–41) is between M and L in a casual shirt. The app doesn't load that chart because its labels collide with the polo one; use the table below and go up a letter from your polo size if you're at the top of the band.`,
+    ],
+  },
+  {
+    category: 'The centimetre chest bands for polos and knitwear are a different ladder',
+    text: [
+      `T.M. Lewin publishes every chart twice, inches then centimetres, as separate tables. Nearly every centimetre figure is a faithful conversion — except the body-chest rows for polos and knitwear. XS matches (33–35″ is 84–89 cm), but from S the centimetre band creeps upward: S is 36–38″ but 91–99 cm (the top is 39″), M is 39–41″ but 102–109 cm (40–43″), L is 42–44″ but 112–119 cm (44–47″). By L the centimetre band sits entirely above the inch band, and a 44″ (112 cm) chest is L in inches and XL in centimetres. The waist rows, lengths, collars and every other chart convert correctly. The app loads the inch ladder, which is the native one.`,
+    ],
+  },
+  {
+    category: 'Suit jackets: the size is your chest; the fit sets the length',
+    text: [
+      `"Your Chest Size" equals the jacket size in every fit — a 40 is for a 40″ chest — so jackets are sized in the app. Regular and Slim fits run 36–52 (with odd sizes 39, 41 and 43); Skinny is the only fit in a 34 and stops at 48. Sleeve lengths are identical in Regular and Slim at every size; only the jacket length changes (Slim is 1–1.5″ shorter). Each fit comes in Short, Regular and Long, and not every size is offered in every length — Skinny Short exists only in even sizes to 42, Skinny Long only from 38.`,
+    ],
+  },
+  {
+    category: 'Trousers: waist equals the label, two different "thigh" figures',
+    text: [
+      `Suit trousers and chinos are both sized by waist in inches, and the waist figure is the label. Suit trousers run 30–46 in Regular (with 33, 35 and 37), 30–42 in Slim and 28–40 in Skinny; chinos and jeans run 28–46 in even sizes. The two charts' "thigh" rows aren't the same measurement: suit trousers print a circumference (26″ at a 30 waist), chinos a flat half-width (12″). Suit trousers ship with an unfinished 36″ inside leg; chinos come in 29.9″, 31.9″ and 33.9″ — the odd decimals are as printed.`,
+    ],
+  },
+];
+
+const charts: ConversionTable[] = [
+  {
+    heading: 'Dress shirts — garment chest by collar and fit (inches)',
+    note: 'Shirt measurements, not body. One collar ladder; each fit about 2″ trimmer. Captured 3 December 2026.',
+    minWidth: 760,
+    headers: ['Collar', '14.5', '15', '15.5', '16', '16.5', '17', '17.5', '18', '19', '20'],
+    rows: [
+      ['Regular, chest', '43', '45', '47', '49', '51', '53', '55', '57', '60', '63'],
+      ['Slim, chest', '41', '43', '45', '47', '49', '51', '53', '54.5', '59', '62.5'],
+      ['Fitted, chest', '39.5', '41.5', '43.5', '45.5', '47', '49', '51', '53', '57', '61'],
+      ['Super Fitted, chest', '37', '39', '41', '43', '45', '47', '49', '51', '54.5', '58.5'],
+    ],
+  },
+  {
+    heading: 'Polos, T-shirts, casual jackets and knitwear — body (inches)',
+    note: 'The chart the app uses for T.M. Lewin tops. Knitwear adds XS; waist is from the polo chart.',
+    minWidth: 520,
+    headers: ['Size', 'XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    rows: [
+      ['Your chest', '33–35', '36–38', '39–41', '42–44', '45–47', '48–50'],
+      ['Your waist', '–', '30–32', '33–35', '36–38', '39–41', '42–44'],
+      ['Collar (polos)', '–', '15.25', '16.25', '17.25', '18.25', '19.25'],
+    ],
+  },
+  {
+    heading: 'Casual fit shirts — body (inches)',
+    note: 'One letter lower than the polo chart at every size. Not loaded in the app (labels collide); go up a letter from your polo size at the top of a band.',
+    noteAfter: true,
+    minWidth: 480,
+    headers: ['Size', 'S', 'M', 'L', 'XL', 'XXL'],
+    rows: [
+      ['Chest', '35–37', '38–40', '41–43', '44–46', '47–49'],
+      ['Waist', '29–31', '32–34', '35–37', '38–40', '41–43'],
+      ['Length', '27.5', '28', '28.5', '28.5', '29'],
+    ],
+  },
+  {
+    heading: 'Inch vs centimetre body chest — polos and knitwear',
+    note: 'The published cm bands drift a size above the inch bands from S upward. The app uses inches.',
+    noteAfter: true,
+    minWidth: 520,
+    headers: ['Size', 'Inch band', 'Inch band in cm', 'Published cm band'],
+    rows: [
+      ['XS', '33–35', '84–89', '84–89'],
+      ['S', '36–38', '91–97', '91–99'],
+      ['M', '39–41', '99–104', '102–109'],
+      ['L', '42–44', '107–112', '112–119'],
+      ['XL', '45–47', '114–119', '122–130'],
+      ['XXL', '48–50', '122–127', '132–140'],
+    ],
+  },
+  {
+    heading: 'Suit jackets — sizes and fits',
+    note: 'Size = your chest in inches. Sleeve lengths are the same in Regular and Slim; Skinny is cut shorter throughout.',
+    minWidth: 520,
+    headers: ['Fit', 'Sizes', 'Short length', 'Long length'],
+    rows: [
+      ['Regular', '36–52 (incl. 39, 41, 43)', 'all sizes', 'all sizes'],
+      ['Slim', '36–52 (incl. 39, 41, 43)', 'all sizes', 'all sizes'],
+      ['Skinny', '34–48 (incl. 39, 41, 43)', '34–42 even only', '38–48 even only'],
+    ],
+  },
+  {
+    heading: 'Trousers — waist ranges by fit',
+    note: 'Waist in inches = the label. Suit-trouser thigh is a circumference; chino thigh is a flat half-width.',
+    noteAfter: true,
+    minWidth: 520,
+    headers: ['Chart', 'Waists', 'Inside leg'],
+    rows: [
+      ['Suit trousers, Regular', '30–46 (incl. 33, 35, 37)', 'unfinished 36″'],
+      ['Suit trousers, Slim', '30–42 (incl. 33, 35, 37)', 'unfinished 36″'],
+      ['Suit trousers, Skinny', '28–40 (incl. 33, 35, 37)', 'unfinished 36″'],
+      ['Chinos & jeans', '28–46 even', 'Short 29.9″ / Regular 31.9″ / Long 33.9″'],
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: 'How do I find my T.M. Lewin collar size?',
+    a: "Measure around the base of your neck where a collar sits. T.M. Lewin publishes no instruction to add to that figure, so the app treats the reading as the collar: a 15.5″ neck is a 15.5 collar. Prefer a looser collar? Go up half a size.",
+  },
+  {
+    q: 'Which T.M. Lewin shirt fit should I choose?',
+    a: "That's a style choice at T.M. Lewin, not a measurement — the brand prints the shirt's chest per collar, not a body chest per fit. Regular is the roomiest, then Slim (2″ trimmer), Fitted (1.5″ trimmer again) and Super Fitted (2″ more). At a 16 collar the shirt chest is 49, 47, 45.5 and 43″ respectively; compare that with your own chest to see how much ease each leaves.",
+  },
+  {
+    q: 'Is a T.M. Lewin casual shirt the same size as a polo?',
+    a: "No — the casual-fit shirt chart is one letter lower at every size. A polo M is a 39–41″ chest; a casual shirt M is 38–40. If you're at the top of your polo band, size up a letter for a casual shirt.",
+  },
+  {
+    q: 'Why do the inch and centimetre charts disagree?',
+    a: "Only the body-chest rows for polos and knitwear disagree; everything else converts cleanly. Those centimetre bands creep a size above the inch bands from S upward — L is 42–44″ in inches but 112–119 cm (44–47″) in centimetres. The inch chart is the native one and is what the app uses.",
+  },
+  {
+    q: 'What T.M. Lewin suit jacket size am I?',
+    a: "Your chest in inches: the brand prints 'Your Chest Size' equal to the jacket size in every fit. A 40″ chest is a 40 in Regular, Slim or Skinny; the fits differ in jacket length, not sleeve. Skinny is the only fit sold in a 34 and the only one that stops at 48.",
+  },
+  {
+    q: 'Does T.M. Lewin size in UK or US sizes?',
+    a: "UK inch sizes — collars, chests and waists in inches — which read the same as US men's sizes. The site also prints centimetre versions of every chart.",
+  },
+];
+
+const related = [
+  { href: '/size-guides/hawes-and-curtis-size-chart-fit-guide/', label: 'Hawes & Curtis size chart & fit guide (fit decided by chest)' },
+  { href: '/size-guides/uniqlo-size-chart-fit-guide/', label: 'Uniqlo size chart & fit guide' },
+  { href: '/size-guides/levis-size-chart-fit-guide/', label: 'Levi’s size chart & fit guide' },
+  { href: '/how-to-measure/', label: 'How to measure yourself' },
+];
+---
+
+<BrandGuide
+  brandKey="tmlewin"
+  brand="T.M. Lewin"
+  title="T.M. Lewin Size Chart & Fit Guide: Collar Sizes, Four Shirt Fits, Suits, Trousers | Attirel"
+  description="T.M. Lewin sizes dress shirts by collar with four fits about 2″ apart; polos and knitwear share a body chart that casual shirts don’t; the cm chest bands drift a size above the inch ones. Jackets by chest, trousers by waist."
+  h1="T.M. Lewin Size Chart & Fit Guide"
+  standardCharts={false}
+  chartsHeading="T.M. Lewin’s charts, as published"
+  typicalCharts={charts}
+  fitSections={fitSections}
+  fitSectionsHeading="How T.M. Lewin sizing actually works"
+  faqs={faqs}
+  related={related}
+  breadcrumbs
+>
+  <Fragment slot="verdict">
+    <p>
+      T.M. Lewin sizes dress shirts by collar, 14.5 to 20, and sells each collar in four fits
+      about 2″ apart — but prints the shirt's chest, not yours, so the collar is computable and
+      the fit is your call. Polos, T-shirts and knitwear share one body chart (S 36–38″, M 39–41,
+      L 42–44); casual shirts run a letter lower; and the centimetre chest bands drift a size
+      above the inch ones. Suit jackets are your chest in inches, trousers your waist.
+    </p>
+  </Fragment>
+  <Fragment slot="method">
+    <ol class="mt-3 list-decimal space-y-2 pl-5">
+      <li>
+        <strong>Measure your neck, chest and waist.</strong> Neck at the base where a collar
+        sits. Our <a href="/how-to-measure/" class={linkClass}>measuring guide</a> shows each.
+      </li>
+      <li><strong>Collar = your neck</strong>, to the nearest half inch. No added allowance here.</li>
+      <li>
+        <strong>Choose a fit by ease</strong>: subtract your chest from the shirt chest in the
+        table below. Regular leaves 6–8″, Super Fitted about 2″.
+      </li>
+      <li>
+        <strong>Polos and knitwear: match your chest band.</strong> Casual shirts: go up a letter
+        if you're at the top of it.
+      </li>
+      <li><strong>Jackets = chest inches; trousers = waist inches.</strong></li>
+    </ol>
+  </Fragment>
+  <Fragment slot="charts-intro">
+    <p class="mt-3 leading-relaxed text-ink/85">
+      Every figure below is T.M. Lewin's own, transcribed on 3 December 2026 from the Men's
+      Size Guide on <AffLink brand="tmlewin" href="https://www.tmlewin.co.uk/">tmlewin.co.uk</AffLink>
+      (US / USD storefront). Inch-native; the site's centimetre tables are noted where they
+      differ. The collar ladder, polo/knitwear chart, jacket and trouser sizes are what
+      <a href="https://www.attirel.ai/size-check" class={linkClass}>Attirel's size check</a>
+      reads for T.M. Lewin.
+    </p>
+  </Fragment>
+  <Fragment slot="tips">
+    <li><strong>Collar from your neck, no allowance.</strong> Looser? Half a size up.</li>
+    <li><strong>Fit is a choice, not a measurement.</strong> Each fit ~2″ trimmer in the shirt.</li>
+    <li><strong>Casual shirts run a letter lower than polos.</strong></li>
+    <li><strong>Read the inch chart for polos and knitwear.</strong> The cm one drifts.</li>
+    <li><strong>Jacket size = chest.</strong> Skinny only in 34; Regular/Slim only in 50–52.</li>
+    <li><strong>Trousers = waist.</strong> Suit trousers come in odd sizes 33–37; chinos don’t.</li>
+  </Fragment>
+</BrandGuide>
