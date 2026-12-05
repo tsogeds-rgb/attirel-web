@@ -1,0 +1,198 @@
+---
+import BrandGuide from '../../components/BrandGuide.astro';
+import AffLink from '../../components/AffLink.astro';
+import type { ConversionTable } from '../../config/sizeConversions';
+
+const linkClass =
+  'font-semibold text-plum underline decoration-plum/40 underline-offset-2 hover:decoration-plum';
+
+const fitSections = [
+  {
+    category: 'The women’s size bands don’t touch',
+    text: [
+      `Most brands draw their bands edge to edge: S ends where M begins. Fabletics doesn't. On the women's size guide XS bust ends at 85 cm and S starts at 87.5; S ends at 90 and M starts at 91.5; M ends at 96.5 and L starts at 99; L ends at 104 and XL starts at 106.5. The waist and hip rows have the same 1.5–2.5 cm gaps. A woman with an 86 cm bust is in no Fabletics size at all. From XXL/1X up the bands touch again (122/122, 127/127), in neat 5 cm steps — a different drafting rule from the standard range.`,
+      `The app doesn't pretend the gaps aren't there. If you fall in one it names the two sizes either side and tells you which is nearer; the brand's own advice for its stretch shorts is to size up when between.`,
+    ],
+  },
+  {
+    category: 'The inch chart and the centimetre chart are different charts',
+    text: [
+      `Fabletics has a size-guide page and a product-page size guide, and they don't say the same thing. The size-guide page (centimetres) makes XS a US 0–2, S a 4–6, L a 12–14 and XL a 16–18. The product-page chart (inches) makes XS a US 4, S a 6, L a 10 and XL a 12–14 — one to two sizes different for the same letter. The body bands differ too, by a centimetre or so (S starts at 34 in = 86.4 cm on one, 87.5 cm on the other). Attirel loads the size-guide page as the brand's standard and records the other; if you shop by your US size rather than your measurements, you can land a size off depending on which chart the page you're on happens to show.`,
+      `The product-page chart also lists three overlapping rows at the top of the standard range — XXL (bust 44–46), 1X (46–48) and XXL/1X (45–48) — and a 3X hip of "53–53". As published.`,
+    ],
+  },
+  {
+    category: 'XL and XXL/1X share a US size',
+    text: [
+      `On the centimetre guide, XL (bust 106.5–111.5) and XXL/1X (bust 114–122) are both listed as US 16–18, UK 20–22, EU 48–50 — even though their bust bands are 7 cm apart and don't touch. 2X then jumps to US 20–22. If a product page tells you "you're a 16", that's two Fabletics sizes. Use the bust band.`,
+    ],
+  },
+  {
+    category: 'Sports bras: alpha only, sized by under-bust, with gaps',
+    text: [
+      `Fabletics sports bras come in XXS–4X with a bust range and an under-bust range per size, no cup. The under-bust ladder has a one-inch gap between every standard size (XXS ends at 24, XS starts at 25; S ends at 30, M starts at 31) and then one overlap: XXL/1X starts at 38.5, below XL's top of 39. The app matches your under-bust to the band and your bust to the bust range, like Old Navy's alpha bras, with the gaps named.`,
+    ],
+  },
+  {
+    category: 'Inseam is a height, not a measurement — except for scrubs',
+    text: [
+      `Women's leggings and pants come in Short (up to 5′4″), Regular (5′5″–5′7″) and Tall (5′8″+) on the size-guide page — and an inch lower on the product-page chart (up to 5′3″ / 5′4″–5′6″ / 5′7″+). No inseam figures, so the app doesn't score length. Scrubs are the exception: a separate chart ("differs from standard Fabletics sizing") with real inseams — Short jogger 26 in / pant 28, Regular 28 / 30, Tall 31 / 33 for women; men's the same lengths with heights up to 5′7″ / 5′8″–5′10″ / 5′11″–6′2″.`,
+    ],
+  },
+  {
+    category: 'Men: three chest ladders on one site',
+    text: [
+      `The men's size guide gives XS 34–36, S 37–38, M 39–40, L 41–42, XL 44–45, XXL 47–48 in — one-inch gaps between sizes and two-inch gaps either side of XL — then 2X 49–52, 3X 53–56, 4X 57–60. Its centimetre tab is a faithful ×2.54 (unlike the women's), and that's what the app loads. Men's scrubs start XS at 35 and shift the XL–2X waists; men's denim jackets start XS at 36–37.5 and run to 2X 49–52. Three charts, three different XS chests. The app uses the main guide; scrubs and denim are on the product pages.`,
+    ],
+  },
+];
+
+const charts: ConversionTable[] = [
+  {
+    heading: 'Women — size guide page (cm, body)',
+    note: 'The chart the app uses. Note the gaps between bands up to XL. Captured 3 December 2026.',
+    minWidth: 760,
+    headers: ['Size', 'XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL/1X', '2X', '3X', '4X'],
+    rows: [
+      ['Bust', '76–80', '81–85', '87.5–90', '91.5–96.5', '99–104', '106.5–111.5', '114–122', '122–127', '127–132', '132–137'],
+      ['Waist', '61–63.5', '64.5–67', '68.5–71', '73.5–78.5', '81–86', '89–94', '96.5–104', '104–109', '109–114', '114–119'],
+      ['Hips', '84–89', '91–94', '95–97.5', '99–104', '106.5–111.5', '114–119', '121–130', '130–134.5', '134.5–139.5', '139.5–144.5'],
+      ['US', '00', '0–2', '4–6', '8–10', '12–14', '16–18', '16–18', '20–22', '24–26', '28–30'],
+    ],
+  },
+  {
+    heading: 'Women — product-page size guide (inches, body)',
+    note: 'A different chart with different US conversions. Not loaded; shown for the discrepancy.',
+    noteAfter: true,
+    minWidth: 760,
+    headers: ['Size', 'XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '1X', '2X'],
+    rows: [
+      ['Bust', '30.5–31.5', '32–33.5', '34–35.5', '36–38', '39–41', '42–44', '44–46', '46–48', '48–50'],
+      ['Waist', '24–25', '25.5–26.5', '27–28', '29–31', '32–34', '35–37', '37–39', '39–41', '41–43'],
+      ['US', '0–2', '4', '6', '8', '10', '12–14', '14–16', '16–18', '18–20'],
+    ],
+  },
+  {
+    heading: 'Women — sports bras (inches, body)',
+    note: 'Alpha only, no cup. One-inch gaps in the under-bust ladder; XXL/1X starts below XL’s top.',
+    minWidth: 720,
+    headers: ['Size', 'XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL/1X', '2X', '3X', '4X'],
+    rows: [
+      ['Bust', '30–31.5', '32–33.5', '34.5–35.5', '36–38', '39–41', '42–44', '45–48', '48–50', '50–52', '52–54'],
+      ['Under-bust', '22–24', '25–27', '28–30', '31–33', '34–36', '37–39', '38.5–40.5', '41.5–43.5', '44.5–46.5', '47.5–49.5'],
+    ],
+  },
+  {
+    heading: 'Women — shoes (foot length)',
+    minWidth: 640,
+    headers: ['US', '6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11'],
+    rows: [
+      ['mm', '240', '244', '248', '253', '257', '261', '265', '270', '274', '278', '282'],
+      ['EU', '36.5', '37', '37.5', '38', '38.5', '39', '40', '40.5', '41', '41.5', '42'],
+    ],
+  },
+  {
+    heading: 'Men — size guide page (inches, body)',
+    note: 'The cm tab is a faithful ×2.54 and is what the app loads. One-inch gaps between sizes; two inches either side of XL.',
+    noteAfter: true,
+    minWidth: 640,
+    headers: ['Size', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '2X', '3X', '4X'],
+    rows: [
+      ['Chest', '34–36', '37–38', '39–40', '41–42', '44–45', '47–48', '49–52', '53–56', '57–60'],
+      ['Waist', '26–29', '29–31', '31–33', '33–35', '36–39', '40–43', '44–48', '49–52', '53–56'],
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: 'Does Fabletics run small?',
+    a: "Its leggings are compressive, and the brand itself says its stretch shorts 'may fit smaller than other shorts — size up if between'. But the chart's real trap is the gaps: a 97 cm bust is past M's top (96.5) and short of L's bottom (99), so you're between sizes on the chart itself. The app says which is nearer.",
+  },
+  {
+    q: 'What US size is a Fabletics M?',
+    a: "Depends which Fabletics chart you read. The size-guide page says 8–10; the product-page chart says 8. For L it's 12–14 versus 10, and for XL 16–18 versus 12–14. Shop by your measurements against the bust and waist bands, not by your US size.",
+  },
+  {
+    q: 'Why do XL and XXL/1X both say US 16–18?',
+    a: "They do, on the centimetre size guide — the same conversion for two sizes whose bust bands are 7 cm apart. It's a published inconsistency. If you're told you're a 16, check the bust band: 106.5–111.5 cm is XL, 114–122 is XXL/1X.",
+  },
+  {
+    q: 'How do Fabletics sports bras size?',
+    a: "By letter, XXS to 4X, with a bust range and an under-bust range per size — no cup. Measure under your bust and around the fullest part; the app matches both. The under-bust ladder has one-inch gaps between sizes, so a 30.5-inch under-bust is between S and M.",
+  },
+  {
+    q: 'Which Fabletics inseam should I choose?',
+    a: "By height: Short up to 5′4″, Regular 5′5″–5′7″, Tall 5′8″ and up on the size-guide page (an inch lower on product pages). Fabletics publishes no inseam figures except for scrubs, where the jogger is 26 / 28 / 31 in and the pant 28 / 30 / 33.",
+  },
+  {
+    q: 'Does Fabletics size the same for men?',
+    a: "Men's sizes are by chest and waist, XS–4X, with one-inch gaps between the standard sizes. The men's centimetre and inch tabs agree (the women's don't). Men's scrubs and denim jackets use their own charts with a different XS chest, so check the product page for those.",
+  },
+];
+
+const related = [
+  { href: '/size-guides/lululemon-size-chart-fit-guide/', label: 'Lululemon size chart & fit guide' },
+  { href: '/size-guides/athleta-size-chart-fit-guide/', label: 'Athleta size chart & fit guide' },
+  { href: '/size-guides/old-navy-size-chart-fit-guide/', label: 'Old Navy size chart & fit guide (alpha bras)' },
+  { href: '/how-to-measure/', label: 'How to measure yourself' },
+];
+---
+
+<BrandGuide
+  brandKey="fabletics"
+  brand="Fabletics"
+  title="Fabletics Size Chart & Fit Guide: Bands That Don't Touch, Two Charts That Disagree, Sports Bras by Under-Bust | Attirel"
+  description="Fabletics' women's size bands have gaps between them, its inch and centimetre charts give different US sizes for the same letter, and XL and XXL/1X share US 16–18. Sports bras are alpha with an under-bust band. Men's chart, shoes, scrubs inseams."
+  h1="Fabletics Size Chart & Fit Guide"
+  standardCharts={false}
+  chartsHeading="Fabletics’s charts, as published"
+  typicalCharts={charts}
+  fitSections={fitSections}
+  fitSectionsHeading="How Fabletics sizing actually works"
+  faqs={faqs}
+  related={related}
+  breadcrumbs
+>
+  <Fragment slot="verdict">
+    <p>
+      Fabletics publishes body charts, which is good, and then undercuts them twice. The women's
+      bands have 1.5–2.5 cm gaps between every standard size, so a measurement can fall in no
+      size; and the site carries two women's charts — centimetre size-guide page, inch
+      product-page modal — that disagree on which US size a letter is by one to two sizes. The
+      app loads the size-guide page as the standard, names the gaps, and matches sports bras by
+      under-bust band. Men's chart is clean apart from its own one-inch gaps.
+    </p>
+  </Fragment>
+  <Fragment slot="method">
+    <ol class="mt-3 list-decimal space-y-2 pl-5">
+      <li>
+        <strong>Measure bust, waist and hips</strong> (men: chest and waist). Fabletics' own
+        instructions match our <a href="/how-to-measure/" class={linkClass}>measuring guide</a>,
+        with a quarter inch of slack at the waist.
+      </li>
+      <li><strong>Match the bands, not your US size</strong> — the two charts' US conversions disagree.</li>
+      <li><strong>In a gap?</strong> Size up for stretch pieces (the brand's own advice); the app names both sides.</li>
+      <li><strong>Sports bras: under-bust first,</strong> then bust. No cup to pick.</li>
+      <li><strong>Inseam by height</strong>; only scrubs have real inseam figures.</li>
+    </ol>
+  </Fragment>
+  <Fragment slot="charts-intro">
+    <p class="mt-3 leading-relaxed text-ink/85">
+      Every figure below is Fabletics' own, transcribed on 3 December 2026 from the women's and
+      men's size guides and product-page size charts on
+      <AffLink brand="fabletics" href="https://www.fabletics.com/">fabletics.com</AffLink>. The
+      size-guide page charts are what
+      <a href="https://www.attirel.ai/size-check" class={linkClass}>Attirel's size check</a>
+      reads for Fabletics; the product-page chart is shown so you can see the discrepancy.
+    </p>
+  </Fragment>
+  <Fragment slot="tips">
+    <li><strong>Bands have gaps.</strong> 86 cm bust is between XS and S; 97 between M and L.</li>
+    <li><strong>Ignore the US size.</strong> Two charts, two answers; use the band.</li>
+    <li><strong>"16" is two sizes.</strong> XL and XXL/1X both claim it.</li>
+    <li><strong>Bras: under-bust band, no cup.</strong></li>
+    <li><strong>Size up on stretch shorts</strong> — the brand says so.</li>
+    <li><strong>Men's XS is 34, 35 or 36</strong> depending on the chart.</li>
+  </Fragment>
+</BrandGuide>

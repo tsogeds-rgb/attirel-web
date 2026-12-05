@@ -1,0 +1,193 @@
+---
+import BrandGuide from '../../components/BrandGuide.astro';
+import AffLink from '../../components/AffLink.astro';
+import type { ConversionTable } from '../../config/sizeConversions';
+
+const linkClass =
+  'font-semibold text-plum underline decoration-plum/40 underline-offset-2 hover:decoration-plum';
+
+const fitSections = [
+  {
+    category: 'The chart is body measurements, in centimetres, and the brand says so',
+    text: [
+      `Arc'teryx publishes its size guide in centimetres first, with inches and international as toggles, and heads every table "Your body measurements in centimetres". Under each one it states the rule plainly: "Arc'teryx sizes are intended to fit the above body measurements. If your measurements are between sizes, select a larger size for a looser fit or a smaller size for a tighter fit." Each size is a single point, not a range — M is a 102 cm chest, not 100–104 — so the app finds the nearest point and tells you which side of it you're on.`,
+      `Measure as the brand does: chest under the arms around the fullest part; waist at the narrowest; hip at the widest with feet hip-width apart; sleeve from the centre-back neck over the shoulder to the wrist (a body measurement here, used only on the guide).`,
+    ],
+  },
+  {
+    category: 'Men’s numeric pants run two inches under the label',
+    text: [
+      `On the men's numeric pants chart, a size 32 is for an 86 cm waist — that's 34 inches. A 28 is for 76 cm (30 in), a 36 for 96 cm (38 in). The label sits about 5 cm below the body waist it fits at every size. If you buy Levi's by your measured waist, you'll land a size too big at Arc'teryx; buy the number two below your waist, or let the app do it from your measurement.`,
+      `The alpha pants chart is simply the jacket chart's waist and hip columns (M = 86 / 100), so a man is the same letter top and bottom.`,
+    ],
+  },
+  {
+    category: 'The men’s fit was revised, and only Medium stayed put',
+    text: [
+      `The men's page carries a note: "Men's fit has been updated with a revised fit. Medium size remains unchanged. Smaller sizes are now tighter and larger sizes are now looser." The chart Attirel loads is the revised one. If you own older Arc'teryx in S or XS, the new S is cut for a 94 cm chest rather than the 97 the old chart listed — about 3 cm tighter — while L and above gained roughly a centimetre. Hold your size at M; reconsider either side of it.`,
+    ],
+  },
+  {
+    category: 'Women’s numeric and alpha pants are two different ladders',
+    text: [
+      `Both are published, both are body measurements, and they don't pair off. Size 4 is exactly S (waist 70, hip 94). But 8 (76 / 100) falls between M (75 / 99) and L (83 / 107), and L itself sits between 12 (84 / 108) and 14 (89 / 113). Numeric sizes step by 3 cm to size 10 and 5 cm after; alpha steps widen from 5 to 10 cm above M. The app scores both ladders and may give you a numeric and a letter that aren't the "same" size — that's the chart, not an error.`,
+    ],
+  },
+  {
+    category: 'Inseams are the garment, not you',
+    text: [
+      `The Short / Regular / Tall columns are the finished inseam of the pants in each length — 78 / 81 / 89 cm at men's M — not a body measurement to match. Pick by preference; the app doesn't score them. Several pants come in only one length, so check the product page.`,
+    ],
+  },
+];
+
+const charts: ConversionTable[] = [
+  {
+    heading: 'Women — jacket/shirt sizing chart (cm, body)',
+    note: 'Single points per size. Captured 5 December 2026.',
+    minWidth: 560,
+    headers: ['Size', 'XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    rows: [
+      ['Chest', '76', '81', '86', '91', '99', '109', '119'],
+      ['Waist', '60', '65', '70', '75', '83', '93', '103'],
+      ['Hip', '84', '89', '94', '99', '107', '117', '127'],
+      ['Sleeve', '72', '75', '77', '80', '81', '83', '85'],
+    ],
+  },
+  {
+    heading: 'Women — pants, numerical (cm, body)',
+    note: '3 cm steps to size 10, 5 cm after. Inseam columns are garment lengths.',
+    minWidth: 720,
+    headers: ['Size', '00', '0', '2', '4', '6', '8', '10', '12', '14', '16'],
+    rows: [
+      ['Waist', '61', '64', '67', '70', '73', '76', '79', '84', '89', '94'],
+      ['Hip', '85', '88', '91', '94', '97', '100', '103', '108', '113', '118'],
+      ['Regular inseam', '78', '78', '79', '79', '79', '80', '80', '81', '81', '81'],
+    ],
+  },
+  {
+    heading: 'Men — jacket/shirt sizing chart, revised fit (cm, body)',
+    note: '“Medium size remains unchanged. Smaller sizes are now tighter and larger sizes are now looser.”',
+    minWidth: 600,
+    headers: ['Size', 'XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'],
+    rows: [
+      ['Chest', '84', '89', '94', '102', '109', '119', '129', '139'],
+      ['Waist', '69', '74', '79', '86', '94', '104', '114', '124'],
+      ['Hip', '83', '88', '93', '100', '108', '118', '128', '138'],
+      ['Sleeve', '78', '81', '83', '86', '89', '91', '94', '96'],
+    ],
+  },
+  {
+    heading: 'Men — pants, numerical (cm, body)',
+    note: 'The label is about 5 cm (2 in) under the body waist it fits: a 32 is for an 86 cm / 34 in waist.',
+    noteAfter: true,
+    minWidth: 640,
+    headers: ['Size', '28', '29', '30', '31', '32', '33', '34', '36', '38'],
+    rows: [
+      ['Waist', '76', '79', '81', '84', '86', '89', '91', '96', '101'],
+      ['Hip', '90', '93', '95', '98', '100', '103', '105', '110', '115'],
+      ['Regular inseam', '79', '80', '80', '81', '81', '81', '82', '83', '83'],
+    ],
+  },
+  {
+    heading: 'Pants inseam by length (cm, garment)',
+    note: 'Finished inseam at the Regular size M / size 32; varies a centimetre or two across the run.',
+    minWidth: 420,
+    headers: ['', 'Short', 'Regular', 'Tall'],
+    rows: [
+      ['Women, M', '75', '80', '87'],
+      ['Men, M', '76', '81', '89'],
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: 'Does Arc’teryx run small?',
+    a: "Not by its chart: a men's M is cut for a 102 cm (40 in) chest and a women's M for 91 cm (36 in), which is ordinary. What reads as small is the revised men's fit — XS and S are now about 3 cm tighter in the chest than the old chart — and the numeric pants, where a 32 is for a 34-inch waist, so buying your measured waist gives you a size too big.",
+  },
+  {
+    q: 'What Arc’teryx pants size am I?',
+    a: "Men's numeric: the number two below your waist in inches (34 in waist = 86 cm = size 32). Men's alpha: the same letter as your jacket. Women's: both ladders are published and don't pair off — size 4 is S, but 8 sits between M and L. Enter your waist and hip in the app and it scores both.",
+  },
+  {
+    q: 'Are Arc’teryx sizes in inches or centimetres?',
+    a: "Centimetres natively; the site offers inch and international toggles but heads every table 'Your body measurements in centimetres'. Attirel loads the centimetre figures as published, no conversion.",
+  },
+  {
+    q: 'What changed in the Arc’teryx men’s fit?',
+    a: "The brand's own note: Medium is unchanged, smaller sizes are tighter, larger sizes looser. Against the former chart, S went from a 97 cm chest to 94, XS from 92 to 89, XXS from 87 to 84; L–XXXL moved by about a centimetre. The app uses the revised chart, which is the one the US site publishes.",
+  },
+  {
+    q: 'Which inseam should I pick?',
+    a: "Short, Regular and Tall are the garment's finished inseam (men's M: 76 / 81 / 89 cm), not a body measurement. Measure a pair of pants you like from crotch to hem and pick the nearest; not every style comes in all three.",
+  },
+  {
+    q: 'Does Veilance size the same as Arc’teryx?',
+    a: "The brand says Men's Veilance sizing and fit has been updated to align with Arc'teryx, with the same body-measurement intent. Veilance pants are numeric with graduated inseams. The app's Arc'teryx chart is the main line's; check the Veilance product page for anything that differs.",
+  },
+];
+
+const related = [
+  { href: '/size-guides/lululemon-size-chart-fit-guide/', label: 'Lululemon size chart & fit guide' },
+  { href: '/size-guides/nike-size-chart-fit-guide/', label: 'Nike size chart & fit guide' },
+  { href: '/size-guides/levis-size-chart-fit-guide/', label: 'Levi’s size chart & fit guide (waist labels that match)' },
+  { href: '/how-to-measure/', label: 'How to measure yourself' },
+];
+---
+
+<BrandGuide
+  brandKey="arcteryx"
+  brand="Arc'teryx"
+  title="Arc'teryx Size Chart & Fit Guide: Centimetre Body Charts, Revised Men's Fit, Pants Two Inches Under the Label | Attirel"
+  description="Arc'teryx sizes to body measurements in centimetres, single points per size. Men's numeric pants fit a waist two inches over the label; the men's fit was revised with only Medium unchanged; women's numeric and alpha pants are different ladders."
+  h1="Arc'teryx Size Chart & Fit Guide"
+  standardCharts={false}
+  chartsHeading="Arc'teryx’s charts, as published"
+  typicalCharts={charts}
+  fitSections={fitSections}
+  fitSectionsHeading="How Arc'teryx sizing actually works"
+  faqs={faqs}
+  related={related}
+  breadcrumbs
+>
+  <Fragment slot="verdict">
+    <p>
+      Arc'teryx is one of the cleanest charts we've loaded: body measurements in centimetres,
+      one point per size, and the brand's own instruction to size up or down from it. Three
+      things to know. Men's numeric pants fit a waist two inches over the label (a 32 is for 34
+      in). The men's fit was revised — Medium unchanged, smaller sizes tighter, larger looser —
+      and the app uses the revised chart. Women's numeric and alpha pants are two ladders that
+      don't pair off, so you may get a number and a letter that disagree.
+    </p>
+  </Fragment>
+  <Fragment slot="method">
+    <ol class="mt-3 list-decimal space-y-2 pl-5">
+      <li>
+        <strong>Measure chest, waist and hip in centimetres</strong> (or inches — the app
+        converts). Our <a href="/how-to-measure/" class={linkClass}>measuring guide</a> shows
+        where; Arc'teryx's instructions match it.
+      </li>
+      <li><strong>Find the nearest point</strong>, then go up for looser or down for tighter — the brand's rule.</li>
+      <li><strong>Men's numeric pants: label = waist minus 2 in.</strong> Don't buy your measured waist.</li>
+      <li><strong>Pick an inseam length by preference</strong>; it isn't a body measurement.</li>
+    </ol>
+  </Fragment>
+  <Fragment slot="charts-intro">
+    <p class="mt-3 leading-relaxed text-ink/85">
+      Every figure below is Arc'teryx's own, transcribed on 5 December 2026 from the women's
+      and men's Sizing Chart pages on
+      <AffLink brand="arcteryx" href="https://arcteryx.com/us/en/">arcteryx.com</AffLink> (US,
+      centimetre view). These are the figures
+      <a href="https://www.attirel.ai/size-check" class={linkClass}>Attirel's size check</a>
+      reads for Arc'teryx.
+    </p>
+  </Fragment>
+  <Fragment slot="tips">
+    <li><strong>Points, not ranges.</strong> Between two? Up for loose, down for tight.</li>
+    <li><strong>Men's numeric pants: waist − 2 in.</strong> A 34 in waist is a 32.</li>
+    <li><strong>Hold M; recheck S and XS.</strong> The revised men's fit tightened the small sizes.</li>
+    <li><strong>Women's 8 isn't M.</strong> The two pants ladders don't line up.</li>
+    <li><strong>Inseam is the garment.</strong> Measure a pair you own.</li>
+  </Fragment>
+</BrandGuide>

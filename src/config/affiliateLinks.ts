@@ -92,6 +92,24 @@ export const affiliateLinks: Record<string, RetailerLink> = {
     officialSiteUrl: 'https://www.victoriassecret.com/us/',
     affiliate: false,
   },
+  arcteryx: {
+    name: "Arc'teryx",
+    url: 'https://arcteryx.com/us/en/',
+    officialSiteUrl: 'https://arcteryx.com/us/en/',
+    affiliate: false,
+  },
+  agolde: {
+    name: 'AGOLDE',
+    url: 'https://agolde.com/',
+    officialSiteUrl: 'https://agolde.com/',
+    affiliate: false,
+  },
+  fabletics: {
+    name: 'Fabletics',
+    url: 'https://www.fabletics.com/',
+    officialSiteUrl: 'https://www.fabletics.com/',
+    affiliate: false,
+  },
   hawesandcurtis: {
     name: 'Hawes & Curtis',
     url: 'https://www.hawesandcurtis.com/',

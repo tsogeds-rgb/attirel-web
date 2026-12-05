@@ -1,0 +1,153 @@
+---
+import BrandGuide from '../../components/BrandGuide.astro';
+import AffLink from '../../components/AffLink.astro';
+import type { ConversionTable } from '../../config/sizeConversions';
+
+const linkClass =
+  'font-semibold text-plum underline decoration-plum/40 underline-offset-2 hover:decoration-plum';
+
+const fitSections = [
+  {
+    category: 'One chart for everything, keyed by waist size',
+    text: [
+      `AGOLDE publishes a single size chart — on its size-chart page and in the Size Chart link on every product, tees and shirts included — and it's a denim chart: thirteen waist sizes, 22 to 34, each with a body bust, waist and hip. The same table appears whether you open it from a women's jean, a mock-neck tee or a men's Curtis jean. There is no separate tops chart and no men's chart.`,
+      `Every size is a single point an inch apart: bust 29½ to 41½, waist 22½ to 34½, hip 32½ to 44½. The app finds your nearest waist size from waist and hip, and reads the alpha or numeric from the brand's own grouping above it.`,
+    ],
+  },
+  {
+    category: 'Your body waist is half an inch over the label',
+    text: [
+      `A size 26 is for a 26½-inch waist, a 30 for 30½. The offset is the same at every size, so AGOLDE's labels track your measurement more closely than most denim — compare Arc'teryx, where a 32 is for a 34-inch waist. If your waist is exactly on a whole inch (say 28), you're a quarter inch nearer the 28 than the 27, and the app will say so.`,
+    ],
+  },
+  {
+    category: 'The numeric and alpha groupings are lopsided',
+    text: [
+      `Above the waist sizes AGOLDE prints two other ladders. Numeric 0 to 8 each cover one waist size (0 = 25, 2 = 26, 4 = 27, 6 = 28, 8 = 29); then 10 covers two (30–31), 12 covers two (32–33), and 14 is 34 alone. Waists 22–24 have no numeric at all. Alpha is tidier — XS 24–25, S 26–27, M 28–29, L 30–31, XL 32–33 — but 22, 23 and 34 have no letter. So a numeric 10 is a wider band than a numeric 8, and an XS can be a 24 or a 25.`,
+    ],
+  },
+  {
+    category: 'Men’s products show the same chart',
+    text: [
+      `AGOLDE sells men's denim and shirts, and the Size Chart link on those products opens the same women's-proportioned table (a 32 waist with a 39½-inch bust and a 42½-inch hip). The waist row is still right for men's jeans — buy the label half an inch under your waist — but the bust and hip rows don't describe a man. Attirel loads the chart as women's and uses only the waist row's logic for men's denim; it doesn't invent a men's chart the brand hasn't published.`,
+    ],
+  },
+  {
+    category: 'Centimetres are the brand’s own rounding',
+    text: [
+      `The CM table is the inch table rounded to whole centimetres (22½ in = 57.15 → 57; 29½ = 74.93 → 75), within a centimetre throughout. The app loads the inch figures, which are native, and converts exactly.`,
+    ],
+  },
+];
+
+const charts: ConversionTable[] = [
+  {
+    heading: 'AGOLDE size chart (inches, body)',
+    note: 'Single points, 1″ apart. Numeric and alpha are the brand’s groupings of the waist sizes. Captured 5 December 2026.',
+    minWidth: 900,
+    headers: ['Waist size', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34'],
+    rows: [
+      ['Numeric', '–', '–', '–', '0', '2', '4', '6', '8', '10', '10', '12', '12', '14'],
+      ['Alpha', '–', '–', 'XS', 'XS', 'S', 'S', 'M', 'M', 'L', 'L', 'XL', 'XL', '–'],
+      ['Bust', '29½', '30½', '31½', '32½', '33½', '34½', '35½', '36½', '37½', '38½', '39½', '40½', '41½'],
+      ['Waist', '22½', '23½', '24½', '25½', '26½', '27½', '28½', '29½', '30½', '31½', '32½', '33½', '34½'],
+      ['Hip', '32½', '33½', '34½', '35½', '36½', '37½', '38½', '39½', '40½', '41½', '42½', '43½', '44½'],
+    ],
+  },
+  {
+    heading: 'AGOLDE size chart (cm, as published)',
+    note: 'The brand’s whole-centimetre rounding of the inch table.',
+    noteAfter: true,
+    minWidth: 900,
+    headers: ['Waist size', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34'],
+    rows: [
+      ['Bust', '75', '77', '80', '83', '85', '88', '90', '93', '95', '98', '100', '103', '105'],
+      ['Waist', '57', '60', '62', '65', '67', '70', '72', '75', '77', '80', '83', '85', '88'],
+      ['Hip', '83', '85', '88', '90', '92', '95', '98', '100', '103', '105', '108', '110', '113'],
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: 'What AGOLDE size am I?',
+    a: "Your waist size is the label half an inch under your measured waist: a 28½-inch waist is a 28. Check the hip row too (a 28 is cut for a 38½-inch hip). The alpha letter comes from the brand's grouping: 28 and 29 are both M.",
+  },
+  {
+    q: 'Does AGOLDE run small or big?',
+    a: "By its chart, true to the label within half an inch — the body waist is label + ½ at every size. Rigid, non-stretch styles like the 90s Pinch Waist have no give, so if you're between sizes on those, the half-inch matters; the app tells you which side of a size you're on.",
+  },
+  {
+    q: 'Is AGOLDE size 10 the same as size 8 plus one?',
+    a: "No. Numeric 0 to 8 each cover one waist size (8 = 29), but 10 covers two (30 and 31) and 12 covers two (32 and 33). Going from an 8 to a 10 can mean one inch or two. Shop by waist size, not the numeric, where the product offers it.",
+  },
+  {
+    q: 'Does AGOLDE have a men’s size chart?',
+    a: "Not a separate one. Men's products open the same chart as women's, whose bust and hip rows are women's proportions. For men's jeans, use the waist row — label half an inch under your waist — and ignore the rest. Attirel loads AGOLDE as a women's chart for that reason.",
+  },
+  {
+    q: 'How do I measure for AGOLDE jeans?',
+    a: "AGOLDE publishes no measuring instructions. Measure your natural waist at the narrowest point and your hip at the widest; our measuring guide shows both. Compare to the Waist and Hip rows, not the size label.",
+  },
+];
+
+const related = [
+  { href: '/size-guides/levis-size-chart-fit-guide/', label: 'Levi’s size chart & fit guide' },
+  { href: '/size-guides/arcteryx-size-chart-fit-guide/', label: 'Arc’teryx size chart & fit guide (pants two inches under the label)' },
+  { href: '/size-guides/mango-size-chart-fit-guide/', label: 'Mango size chart & fit guide' },
+  { href: '/how-to-measure/', label: 'How to measure yourself' },
+];
+---
+
+<BrandGuide
+  brandKey="agolde"
+  brand="AGOLDE"
+  title="AGOLDE Size Chart & Fit Guide: Waist Sizes 22–34, Half an Inch Under Your Waist | Attirel"
+  description="AGOLDE publishes one body chart keyed by waist size 22–34, with your waist half an inch over the label. The numeric and alpha groupings are lopsided (10 and 12 cover two sizes each), and men's products show the same women's chart."
+  h1="AGOLDE Size Chart & Fit Guide"
+  standardCharts={false}
+  chartsHeading="AGOLDE’s chart, as published"
+  typicalCharts={charts}
+  fitSections={fitSections}
+  fitSectionsHeading="How AGOLDE sizing actually works"
+  faqs={faqs}
+  related={related}
+  breadcrumbs
+>
+  <Fragment slot="verdict">
+    <p>
+      AGOLDE has one size chart for everything — thirteen waist sizes, 22 to 34, each a single
+      body bust, waist and hip an inch apart — and your waist is half an inch over the label at
+      every size. The numeric and alpha groupings above it are uneven (0–8 cover one waist each,
+      10 and 12 cover two), and men's products open the same women's chart. The app sizes you
+      from waist and hip and reads the letter or number from the brand's own grouping.
+    </p>
+  </Fragment>
+  <Fragment slot="method">
+    <ol class="mt-3 list-decimal space-y-2 pl-5">
+      <li>
+        <strong>Measure your waist and hip.</strong> Our
+        <a href="/how-to-measure/" class={linkClass}>measuring guide</a> shows where.
+      </li>
+      <li><strong>Waist size = your waist minus ½ in</strong>, to the nearest whole size.</li>
+      <li><strong>Check the hip row</strong> for that size; AGOLDE cuts hips 10 in over the waist label.</li>
+      <li><strong>Read the letter or number</strong> from the chart's grouping, not by analogy to other brands.</li>
+    </ol>
+  </Fragment>
+  <Fragment slot="charts-intro">
+    <p class="mt-3 leading-relaxed text-ink/85">
+      Every figure below is AGOLDE's own, transcribed on 5 December 2026 from the size chart
+      page and the product-page Size Chart modal on
+      <AffLink brand="agolde" href="https://agolde.com/">agolde.com</AffLink>. Inch-native. These
+      are the figures <a href="https://www.attirel.ai/size-check" class={linkClass}>Attirel's size check</a>
+      reads for AGOLDE.
+    </p>
+  </Fragment>
+  <Fragment slot="tips">
+    <li><strong>Waist size = waist − ½ in.</strong> Closer to true than most denim.</li>
+    <li><strong>Shop by waist size where you can.</strong> Numeric 10 and 12 each span two.</li>
+    <li><strong>22, 23 and 34 have no letter;</strong> 22–24 have no numeric.</li>
+    <li><strong>Men: waist row only.</strong> The bust and hip rows aren't yours.</li>
+    <li><strong>Rigid styles don't stretch.</strong> Mind the half inch.</li>
+  </Fragment>
+</BrandGuide>
