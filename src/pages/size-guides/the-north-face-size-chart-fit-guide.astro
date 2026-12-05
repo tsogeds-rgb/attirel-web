@@ -1,0 +1,211 @@
+---
+import BrandGuide from '../../components/BrandGuide.astro';
+import AffLink from '../../components/AffLink.astro';
+import type { ConversionTable } from '../../config/sizeConversions';
+
+const linkClass =
+  'font-semibold text-plum underline decoration-plum/40 underline-offset-2 hover:decoration-plum';
+
+const fitSections = [
+  {
+    category: 'One chart per product type, not per gender',
+    text: [
+      `Most brands publish a women's chart and a men's chart. The North Face publishes a chart per kind of garment — Women's Tees, Women's Jackets, Women's Pants, Men's Tees, Men's Jackets, Men's Pants, Shorts — and they don't agree. A women's XS is a 32½–34-inch chest on the tees chart and 31–32 on the jackets chart. A women's 1X is 42–45 on tees, 43–45 on jackets. Men's XL is 46½–49½ on tees and 45–48 on jackets. The letter on the tag means a different body depending on what the tag is sewn into.`,
+      `Attirel loads each chart to its own category — tops from the tees chart, outerwear from the jackets chart, bottoms from the pants chart — so a result for a North Face jacket reads the jacket chart, not the tee chart.`,
+    ],
+  },
+  {
+    category: 'The plus ladder overlaps the straight ladder',
+    text: [
+      `Every chart carries two ladders side by side: straight (2XS to 3XL) and plus (women 1X–4X, men 2X–5X). The plus sizes don't continue the straight ladder; they sit on top of its upper end with different proportions. Women's tees: XL is 42–44½ chest, 1X is 42–45; 2XL is 45–48½, 2X is 46–49. Men's tees: 2XL is 50–54 chest with a 48–51 hip, 2X is 49–52 chest with a 49½–52½ hip — a smaller chest and a bigger hip. If your chest says 2XL but your hips run fuller than your chest, the plus size is cut for you; the app scores both and tells you which fits better.`,
+    ],
+  },
+  {
+    category: "Men's pants: the label-to-body offset drifts",
+    text: [
+      `Men's pants are labelled 28 (XS) to 44 (2XL), then 2X–5X. But a 28 fits a 28–30-inch waist (the label and up to two over), a 32 fits 32½–33½ (half to an inch and a half over), a 36 fits 35–36 (an inch under to the label), a 40 fits 39–40. The offset shrinks from +2 to −1 as you go up. Two labels share each letter — 32 and 34 are both M, 36 and 38 both L — and the bands touch at 33½ (32/34) and 35 (34/36). Compare Patagonia's clean waist-plus-one and Arc'teryx's waist-plus-two.`,
+    ],
+  },
+  {
+    category: 'Shorts use the same labels as pants for a different body',
+    text: [
+      `The Shorts chart is labelled 30 (S) to 44 (2XL) like the pants, but a shorts 32 fits a 31–32-inch waist where a pants 32 fits 32½–33½. Same label, an inch and a half apart. The shorts chart also has a published error: size 36's hip (37–38 inches, 94–96 cm) repeats size 32's figure and is smaller than size 34's, in both units. Attirel loads the pants chart for bottoms and leaves shorts out rather than carry two bodies under one label.`,
+    ],
+  },
+  {
+    category: "Women's pants split each letter into two numerics",
+    text: [
+      `Women's pants are labelled "XS (0)", "XS (2)", "S (4)" and so on: each letter is two numerics, and the two numerics divide the letter's band in half with bands that touch (XS (0) is 25½–26½ waist, XS (2) is 26½–27½). XL (18) is the only wide one at 36–38½. The plus ladder 1X (16W/18W) to 4X (28W/30W) runs 35–38 to 47–50, overlapping XL (16) and XL (18). The app reports the full label, numerics included.`,
+    ],
+  },
+  {
+    category: 'Centimetre tabs are conversions — one with a typo',
+    text: [
+      `The Cm toggle on every chart is the inch chart rounded (men's tees XL 46½–49½ → 118–126). On the men's jackets cm tab, M chest reads "91–104", overlapping S at 91–96; the inch tab says M is 39–41, which is 99–104 cm, so the 91 is a misprint for 99. Attirel loads the inch figures, which are the default and correct, and converts exactly.`,
+    ],
+  },
+  {
+    category: 'How The North Face measures, and three named fits',
+    text: [
+      `Chest "around the widest part of your chest, roughly 2cm underneath your armpits"; waist "around the narrowest part of your torso"; hip "just above the widest part of your hips, over your bottom" — a touch higher than the widest-point hip our guide uses, so if you measure at the widest point you may read half an inch over the brand's figure. Three fits are named on jackets: Slim ("close-to-body… shaped at the waist"), Standard ("fits true-to-size… slight body shaping or a straight fit") and Relaxed ("loose-to-oversize… hangs away from the body"); the chart is the same for all three.`,
+    ],
+  },
+];
+
+const charts: ConversionTable[] = [
+  {
+    heading: "Women's Tees (inches, body)",
+    note: 'Straight ladder has ½″ gaps between sizes; the plus ladder (1X–4X) overlaps XL–3XL. Captured 5 December 2026.',
+    minWidth: 1000,
+    headers: ['Size', '2XS', 'XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '1X', '2X', '3X', '4X'],
+    rows: [
+      ['Chest', '30–32', '32½–34', '34½–36', '36½–38½', '39–41½', '42–44½', '45–48½', '49–53', '42–45', '46–49', '50–53', '54–57'],
+      ['Waist', '23½–25', '25½–27', '27½–29', '29½–31', '31½–34', '34½–38', '38½–42', '42½–46½', '35–38', '39–42', '43–46', '47–50'],
+      ['Hips', '32½–34½', '35–37', '37½–39', '39½–42', '42½–45', '45½–48½', '49–53', '53½–57½', '45–48', '49–52', '53–56', '57–60'],
+    ],
+  },
+  {
+    heading: "Women's Jackets (inches, body)",
+    note: 'A different ladder from the tees chart. Plus sizes are 1X–3X.',
+    minWidth: 900,
+    headers: ['Size', 'XS', 'S', 'M', 'L', 'XL', '2XL', '1X', '2X', '3X'],
+    rows: [
+      ['Chest', '31–32', '33–35', '36–38', '39–41', '42–44', '45–48', '43–45', '47–49', '51–53'],
+      ['Waist', '24–25', '26–28', '29–31', '32–34', '35–38', '39–42', '36–38', '40–42', '44–46'],
+      ['Hips', '33–35', '36–37', '38–40', '41–43', '44–47', '48–51', '46–48', '50–52', '54–56'],
+    ],
+  },
+  {
+    heading: "Women's Pants (inches, body)",
+    note: 'Labels as printed; each letter is two numerics. Inseams: Short 28, Regular 30, Long 32.',
+    minWidth: 1100,
+    headers: ['Size', '2XS (00)', 'XS (0)', 'XS (2)', 'S (4)', 'S (6)', 'M (8)', 'M (10)', 'L (12)', 'L (14)', 'XL (16)', 'XL (18)', '1X', '2X', '3X', '4X'],
+    rows: [
+      ['Waist', '23½–25', '25½–26½', '26½–27½', '27½–28½', '28½–29½', '29½–30½', '30½–31½', '31½–33', '33–34½', '34½–36', '36–38½', '35–38', '39–42', '43–46', '47–50'],
+      ['Hips', '33½–34½', '34½–35½', '35½–36½', '36½–37½', '37½–38½', '38½–39½', '39½–41', '41½–43', '43–44½', '44½–46', '46½–48½', '45–48', '49–52', '53–56', '57–60'],
+    ],
+  },
+  {
+    heading: "Men's Tees (inches, body)",
+    note: 'No waist column. Plus 2X–5X overlap 2XL–3XL with bigger hips at a smaller chest.',
+    minWidth: 1000,
+    headers: ['Size', '2XS', 'XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '2X', '3X', '4X', '5X'],
+    rows: [
+      ['Chest', '30–33', '33½–36½', '37–39½', '40–42½', '43–46', '46½–49½', '50–54', '54½–58½', '49–52', '53–56', '57–60', '61–64'],
+      ['Hips', '31–33', '33½–35½', '36–38½', '39–41½', '42–44½', '45–47½', '48–51', '51½–54', '49½–52½', '53½–56½', '57½–60½', '61½–64½'],
+    ],
+  },
+  {
+    heading: "Men's Jackets (inches, body)",
+    note: 'Whole-inch bands with 1″ gaps; the women\'s jacket ladder shifted one size.',
+    minWidth: 1000,
+    headers: ['Size', 'XXS', 'XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '2X', '3X', '4X', '5X'],
+    rows: [
+      ['Chest', '29–32½', '33–35', '36–38', '39–41', '42–44', '45–48', '49–52', '53–56', '50–52', '54–56', '58–60', '62–64'],
+      ['Hips', '31½–32½', '33–34', '35–37', '38–40', '41–43', '44–46', '47–49', '50–52', '50½–52½', '54½–56½', '58½–60½', '62½–64½'],
+    ],
+  },
+  {
+    heading: "Men's Pants (inches, body)",
+    note: 'Body waist runs from label + 2 at 28 to label − 1 at 36 and 40. Inseams: Short 30, Regular 32, Long 34.',
+    noteAfter: true,
+    minWidth: 1000,
+    headers: ['Size', '28 (XS)', '30 (S)', '32 (M)', '34 (M)', '36 (L)', '38 (L)', '40 (XL)', '42 (XL)', '44 (2XL)', '2X', '3X', '4X', '5X'],
+    rows: [
+      ['Waist', '28–30', '30½–32', '32½–33½', '33½–35', '35–36', '36½–38½', '39–40', '40½–42½', '43–45', '45–48', '49–52', '53–56', '57–60'],
+      ['Hips', '33½–35½', '36–38', '38–39½', '39½–41', '41–42½', '42½–44', '44–45½', '45½–47', '47–48½', '49½–52½', '53½–56½', '57½–60½', '61½–64½'],
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: 'What North Face size am I?',
+    a: "It depends on the garment, because the brand publishes a separate chart for tees, jackets and pants. A woman with a 37-inch chest is an M on tees (36½–38½) and an M on jackets (36–38) — but at 36¼ she's a short-of-M on tees and a full M on jackets. Check the chart for the product type, or let the app read the right one for the category you pick.",
+  },
+  {
+    q: 'Does The North Face run big or small?',
+    a: "By its charts, true to measurement, with Standard fit described as \"fits true-to-size\". Slim is cut close and Relaxed \"hangs away from the body\"; the size chart doesn't change between them, so pick by measurement and let the fit name tell you the room. The brand measures hip \"just above the widest part\", so a widest-point measurement may read slightly over its figure.",
+  },
+  {
+    q: 'What is the difference between 2XL and 2X at The North Face?',
+    a: "They're two ladders, not two names for one size. 2XL is the top of the straight ladder; 2X is the second plus size, cut with fuller hips relative to chest. Men's tees: 2XL is 50–54 chest and 48–51 hip; 2X is 49–52 chest and 49½–52½ hip. Women's tees: 2XL 45–48½ chest, 2X 46–49. If your hips run fuller than your chest, the X sizes are the ones cut for you.",
+  },
+  {
+    q: 'What waist is a North Face 32?',
+    a: "On the pants chart, 32½ to 33½ inches. On the shorts chart, 31 to 32. The two charts share labels and don't agree. For pants the offset drifts: a 28 fits 28–30, a 36 fits 35–36, a 40 fits 39–40. Measure and read the chart rather than assuming your usual number.",
+  },
+  {
+    q: "Why does the app say 'XS (2)' instead of XS?",
+    a: "Because that's the label on North Face women's pants: each letter is two numerics with their own bands (XS (0) is a 25½–26½ waist, XS (2) is 26½–27½). We print the label the brand prints.",
+  },
+  {
+    q: 'Is the North Face cm chart wrong?',
+    a: "The cm tabs are the inch tabs rounded, and one has a misprint: men's jackets M chest reads \"91–104\" cm, overlapping S (91–96). The inch tab says 39–41, which is 99–104 cm. The 91 should be 99. We load the inch figures.",
+  },
+];
+
+const related = [
+  { href: '/size-guides/patagonia-size-chart-fit-guide/', label: 'Patagonia size chart & fit guide (the brand prints its own tiebreak)' },
+  { href: '/size-guides/arcteryx-size-chart-fit-guide/', label: 'Arc’teryx size chart & fit guide' },
+  { href: '/size-guides/fabletics-size-chart-fit-guide/', label: 'Fabletics size chart & fit guide (bands that don’t touch)' },
+  { href: '/how-to-measure/', label: 'How to measure yourself' },
+];
+---
+
+<BrandGuide
+  brandKey="thenorthface"
+  brand="The North Face"
+  title="The North Face Size Chart & Fit Guide: A Different Chart for Tees, Jackets and Pants | Attirel"
+  description="The North Face publishes a separate size chart per product type — tees, jackets, pants, shorts — and they disagree on the same letter. The plus ladder (1X–4X, 2X–5X) overlaps the straight ladder rather than extending it, men's pants drift from label + 2 to label − 1, and shorts share labels with pants for a different body."
+  h1="The North Face Size Chart & Fit Guide"
+  standardCharts={false}
+  chartsHeading="The North Face’s charts, as published"
+  typicalCharts={charts}
+  fitSections={fitSections}
+  fitSectionsHeading="How The North Face sizing actually works"
+  faqs={faqs}
+  related={related}
+  breadcrumbs
+>
+  <Fragment slot="verdict">
+    <p>
+      The North Face doesn't have a women's chart and a men's chart; it has a chart per kind of
+      garment, and they don't agree. A women's XS is 32½–34 inches of chest on tees and 31–32 on
+      jackets; men's XL is 46½–49½ on tees and 45–48 on jackets. Each chart runs a plus ladder
+      (1X–4X for women, 2X–5X for men) that overlaps the top of the straight ladder with fuller
+      hips rather than extending it. Men's pants drift from two inches over the label at 28 to an
+      inch under at 36, and the shorts chart uses the same labels for a different body. The app
+      reads the chart for the product type you pick.
+    </p>
+  </Fragment>
+  <Fragment slot="method">
+    <ol class="mt-3 list-decimal space-y-2 pl-5">
+      <li>
+        <strong>Measure chest, waist and hip.</strong> Our
+        <a href="/how-to-measure/" class={linkClass}>measuring guide</a> shows where; The North Face's hip is a touch higher than ours.
+      </li>
+      <li><strong>Pick the chart for the garment</strong> — tees, jackets or pants — not just the gender.</li>
+      <li><strong>Check both ladders.</strong> If your hips run fuller than your chest, the 1X–4X / 2X–5X sizes are cut for that.</li>
+      <li><strong>Pants: read the band, not the number.</strong> A 32 fits 32½–33½; a 36 fits 35–36.</li>
+    </ol>
+  </Fragment>
+  <Fragment slot="charts-intro">
+    <p class="mt-3 leading-relaxed text-ink/85">
+      Every figure below is The North Face's own, transcribed on 5 December 2026 from the
+      Sizing Details modals (Inch tab) on product pages at
+      <AffLink brand="thenorthface" href="https://www.thenorthface.com/">thenorthface.com</AffLink>.
+      These are the figures
+      <a href="https://www.attirel.ai/size-check" class={linkClass}>Attirel's size check</a>
+      reads for The North Face.
+    </p>
+  </Fragment>
+  <Fragment slot="tips">
+    <li><strong>Tees ≠ jackets ≠ pants.</strong> Same letter, different body.</li>
+    <li><strong>2X is not 2XL.</strong> The X ladder has fuller hips at a smaller chest.</li>
+    <li><strong>Men's pants drift.</strong> 28 fits 28–30; 36 fits 35–36.</li>
+    <li><strong>Shorts labels lie about pants.</strong> A shorts 32 is an inch and a half smaller.</li>
+    <li><strong>Read inches.</strong> The cm jacket tab has a misprint at M.</li>
+    <li><strong>Fit names don't change the chart.</strong> Slim, Standard, Relaxed share it.</li>
+  </Fragment>
+</BrandGuide>

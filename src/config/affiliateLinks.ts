@@ -104,6 +104,12 @@ export const affiliateLinks: Record<string, RetailerLink> = {
     officialSiteUrl: 'https://agolde.com/',
     affiliate: false,
   },
+  thenorthface: {
+    name: 'The North Face',
+    url: 'https://www.thenorthface.com/',
+    officialSiteUrl: 'https://www.thenorthface.com/',
+    affiliate: false,
+  },
   patagonia: {
     name: 'Patagonia',
     url: 'https://www.patagonia.com/',
