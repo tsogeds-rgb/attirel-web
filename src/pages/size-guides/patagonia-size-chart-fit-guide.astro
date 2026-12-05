@@ -1,0 +1,185 @@
+---
+import BrandGuide from '../../components/BrandGuide.astro';
+import AffLink from '../../components/AffLink.astro';
+import type { ConversionTable } from '../../config/sizeConversions';
+
+const linkClass =
+  'font-semibold text-plum underline decoration-plum/40 underline-offset-2 hover:decoration-plum';
+
+const fitSections = [
+  {
+    category: 'Patagonia tells you which measurement wins',
+    text: [
+      `Most brands print a chart and leave you to reconcile a chest that says M with hips that say L. Patagonia prints the rule. Under every chart: "Chest is usually the best size predictor. However, if your hip measurement is larger, consider buying the size indicated for your hips." And for bottoms: "Hips are usually the best size predictor, but if your waist measurement is larger, consider buying the size indicated by your waist." In other words, size up to the bigger measurement — never down to the smaller one.`,
+      `Attirel scores every measurement against the chart and tells you which side of a size you're on; Patagonia's own rule is the tiebreak when two measurements disagree.`,
+    ],
+  },
+  {
+    category: 'Women: one chart for everything, single points, alpha spans two numerics',
+    text: [
+      `The women's chart covers tops and bottoms together — numeric 00 to 22, each a single body chest, waist and hip, in one-inch steps to 10, an inch and a half at 12, then two inches to 22. Waist is chest minus seven at every size. Each letter is the pair of numerics beside it: XS is 0–2, S is 4–6, M is 8–10, L is 12–14, XL is 16–18, XXL is 20–22; only XXS stands alone at 00. The app loads the numerics as points and the letters as the span of their two numerics, exactly as printed.`,
+    ],
+  },
+  {
+    category: "Men's numeric pants: your waist is the label plus one",
+    text: [
+      `The men's numeric bottoms chart runs 28 to 44, and the body waist is one inch over the label at every size — a 32 is for a 33-inch waist, a 36 for 37. Hip is waist plus six throughout. Compare Arc'teryx, where a 32 is for a 34-inch waist, and AGOLDE, where it's 32½. There are no odd sizes above 36: the ladder goes 36, 38, 40, 42, 44.`,
+    ],
+  },
+  {
+    category: "Men's alpha has two hip ladders",
+    text: [
+      `Patagonia publishes a men's tops chart (chest, hip, arm length — no waist) and a separate men's bottoms chart (waist, hip). Both are alpha XXS to XXXL, and the hip column disagrees between them. On the tops chart L hip is 43, XL 46, XXL 49, XXXL 55; on the bottoms chart the same letters are 42, 45, 48, 51. They agree only at XXS (32) and M (39). A man with a 50-inch hip is an XXL top by one chart and an XXL-to-XXXL bottom by the other. Attirel loads each chart to its own category, so tops read from the tops hip and pants from the pants hip.`,
+    ],
+  },
+  {
+    category: 'The men\'s chest ladder jumps six inches at the top',
+    text: [
+      `Men's chest steps are 2, 2, 3, 4, 3, 3 inches from XXS to XXL (33 to 50) — then XXL to XXXL is six inches, 50 to 56. The hip column jumps the same way (49 to 55). If your chest is 53, you're three inches from either neighbour, and the brand's rule says go up.`,
+    ],
+  },
+  {
+    category: 'Six fits, measured the way we measure',
+    text: [
+      `Patagonia names six fits — Formfitting, Fitted, Slim, Regular, Relaxed, Oversized — and says which one a product uses on its page; the size chart is the same for all of them, so the fit name tells you how much room the garment adds, not which size to buy. Its measuring instructions match ours: chest at the fullest part with arms relaxed, waist at the crease when you bend to one side, hips at the fullest part of hips and seat. Arm length is centre-back neck to wrist with the elbow bent, which the men's tops chart lists but the app doesn't use.`,
+    ],
+  },
+];
+
+const charts: ConversionTable[] = [
+  {
+    heading: "Women's tops and bottoms (inches, body)",
+    note: 'One chart for both. Single points; the alpha row is the brand’s pairing. Captured 5 December 2026.',
+    minWidth: 900,
+    headers: ['US', '00', '0', '2', '4', '6', '8', '10', '12', '14', '16', '18', '20', '22'],
+    rows: [
+      ['Alpha', 'XXS', 'XS', 'XS', 'S', 'S', 'M', 'M', 'L', 'L', 'XL', 'XL', 'XXL', 'XXL'],
+      ['Chest', '31½', '32½', '33½', '34½', '35½', '36½', '37½', '39', '41', '43', '45', '47', '49'],
+      ['Waist', '24½', '25½', '26½', '27½', '28½', '29½', '30½', '32', '34', '36', '38', '40', '42'],
+      ['Hip', '34', '35', '36', '37', '38', '39', '40', '41½', '43½', '45', '47', '49', '51'],
+    ],
+  },
+  {
+    heading: "Men's tops (inches, body)",
+    note: 'Chest, hip and arm length; no waist column. Hip here differs from the bottoms chart below.',
+    minWidth: 700,
+    headers: ['Size', 'XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'],
+    rows: [
+      ['Chest', '33', '35', '37', '40', '44', '47', '50', '56'],
+      ['Hip', '32', '34', '36', '39', '43', '46', '49', '55'],
+      ['Arm length', '30', '32', '33', '34', '35', '36', '37', '37½'],
+    ],
+  },
+  {
+    heading: "Men's bottoms, alpha (inches, body)",
+    minWidth: 700,
+    headers: ['Size', 'XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'],
+    rows: [
+      ['Waist', '26', '28', '30', '33', '36', '39', '42', '45'],
+      ['Hip', '32', '34', '36', '39', '42', '45', '48', '51'],
+    ],
+  },
+  {
+    heading: "Men's bottoms, numeric (inches, body)",
+    note: 'Body waist = label + 1; hip = waist + 6.',
+    noteAfter: true,
+    minWidth: 900,
+    headers: ['Size', '28', '29', '30', '31', '32', '33', '34', '35', '36', '38', '40', '42', '44'],
+    rows: [
+      ['Waist', '29', '30', '31', '32', '33', '34', '35', '36', '37', '39', '41', '43', '45'],
+      ['Hip', '35', '36', '37', '38', '39', '40', '41', '42', '43', '45', '47', '49', '51'],
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: 'What Patagonia size am I?',
+    a: "Women: find the numeric whose chest is nearest yours (a 36½-inch chest is an 8, which is an M), then check the hip — if your hip points to a bigger size, Patagonia says take the bigger one. Men's tops: by chest, same rule. Men's pants: numeric label is your waist minus one (a 33-inch waist is a 32); alpha by hip, unless your waist points higher.",
+  },
+  {
+    q: 'Does Patagonia run big or small?',
+    a: "The charts are body measurements with no printed ease, so by the chart Patagonia is true to measurement; how roomy a piece feels comes from its named fit (Slim, Regular, Relaxed, and so on), which is on the product page. The brand's own rule is to size up when two measurements disagree, never down.",
+  },
+  {
+    q: 'Is a Patagonia M a size 8 or a 10?',
+    a: "Both. The women's chart pairs each letter with two numerics: M is 8 and 10 (chest 36½–37½). If you're an 8 by chest you're at the small end of M; a 10 is the large end. Only XXS is a single numeric (00).",
+  },
+  {
+    q: 'What waist is a Patagonia 32?',
+    a: "33 inches. Men's numeric pants are body waist minus one at every size: 30 fits a 31-inch waist, 34 fits 35, 38 fits 39. The hip for a 32 is 39.",
+  },
+  {
+    q: "Why do Patagonia's men's charts give two different hips for the same letter?",
+    a: "The tops chart and the bottoms chart are separate and their hip columns don't match above M: L is 43 on tops and 42 on bottoms, XXXL is 55 versus 51. Patagonia doesn't explain the difference. Attirel reads tops from the tops chart and pants from the bottoms chart, so each result uses the hip the brand printed for that garment.",
+  },
+  {
+    q: 'How do I measure for Patagonia?',
+    a: "Chest: arms relaxed, around the fullest part. Waist: bend to one side to find the crease, stand up, measure there. Hips: feet shoulder-width apart, around the fullest part of hips and seat. Those are Patagonia's instructions and they match our measuring guide.",
+  },
+];
+
+const related = [
+  { href: '/size-guides/arcteryx-size-chart-fit-guide/', label: 'Arc’teryx size chart & fit guide (pants two inches under the label)' },
+  { href: '/size-guides/lululemon-size-chart-fit-guide/', label: 'Lululemon size chart & fit guide' },
+  { href: '/size-guides/nike/', label: 'Nike size chart & fit guide' },
+  { href: '/how-to-measure/', label: 'How to measure yourself' },
+];
+---
+
+<BrandGuide
+  brandKey="patagonia"
+  brand="Patagonia"
+  title="Patagonia Size Chart & Fit Guide: Chest Wins Unless Hips Are Bigger, Pants Label + 1 | Attirel"
+  description="Patagonia prints its own tiebreak — chest decides tops unless your hips are bigger, hips decide bottoms unless your waist is. Women's 00–22 with alpha spanning two numerics; men's numeric pants fit a waist one inch over the label; men's tops and bottoms charts give different hips for the same letter."
+  h1="Patagonia Size Chart & Fit Guide"
+  standardCharts={false}
+  chartsHeading="Patagonia’s charts, as published"
+  typicalCharts={charts}
+  fitSections={fitSections}
+  fitSectionsHeading="How Patagonia sizing actually works"
+  faqs={faqs}
+  related={related}
+  breadcrumbs
+>
+  <Fragment slot="verdict">
+    <p>
+      Patagonia publishes body-measurement charts and, unusually, the rule for reading them:
+      chest decides a top unless your hips are bigger, hips decide bottoms unless your waist is —
+      size up to the larger measurement. Women get one chart for tops and bottoms, 00 to 22,
+      with each letter spanning two numerics. Men's numeric pants fit a waist one inch over the
+      label; men's alpha tops and bottoms are separate charts whose hip columns disagree above
+      M, and the chest ladder jumps six inches from XXL to XXXL. The app scores every
+      measurement against the chart the brand printed for that garment.
+    </p>
+  </Fragment>
+  <Fragment slot="method">
+    <ol class="mt-3 list-decimal space-y-2 pl-5">
+      <li>
+        <strong>Measure chest, waist and hip.</strong> Patagonia's instructions match our
+        <a href="/how-to-measure/" class={linkClass}>measuring guide</a>.
+      </li>
+      <li><strong>Tops: go by chest,</strong> unless your hip lands on a bigger size — then take that one.</li>
+      <li><strong>Bottoms: go by hip,</strong> unless your waist lands on a bigger size.</li>
+      <li><strong>Men's numeric pants: waist minus one</strong> is the label.</li>
+    </ol>
+  </Fragment>
+  <Fragment slot="charts-intro">
+    <p class="mt-3 leading-relaxed text-ink/85">
+      Every figure below is Patagonia's own, transcribed on 5 December 2026 from the women's
+      and men's Size &amp; Fit guides on
+      <AffLink brand="patagonia" href="https://www.patagonia.com/">patagonia.com</AffLink>.
+      Inch-native. These are the figures
+      <a href="https://www.attirel.ai/size-check" class={linkClass}>Attirel's size check</a>
+      reads for Patagonia.
+    </p>
+  </Fragment>
+  <Fragment slot="tips">
+    <li><strong>Size up, never down,</strong> when two measurements disagree — the brand's own rule.</li>
+    <li><strong>Women: letters span two numerics.</strong> M is 8–10; only XXS is one size.</li>
+    <li><strong>Men's pants: label = waist − 1.</strong> No 37, 39, 41 or 43.</li>
+    <li><strong>Men's tops and pants hips differ.</strong> Read each from its own chart.</li>
+    <li><strong>XXL → XXXL is six inches</strong> of chest. Mind the gap.</li>
+    <li><strong>The fit name is on the product page,</strong> not the chart.</li>
+  </Fragment>
+</BrandGuide>
