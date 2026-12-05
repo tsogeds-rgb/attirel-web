@@ -1,0 +1,205 @@
+---
+import BrandGuide from '../../components/BrandGuide.astro';
+import AffLink from '../../components/AffLink.astro';
+import type { ConversionTable } from '../../config/sizeConversions';
+
+const linkClass =
+  'font-semibold text-plum underline decoration-plum/40 underline-offset-2 hover:decoration-plum';
+
+const fitSections = [
+  {
+    category: 'Single points, not bands — and the alpha sizes are their own points',
+    text: [
+      `Reformation's size guide gives one bust, one waist and one low hip per size, with no range. The numeric ladder runs 0 to 24; the alpha ladder XS to 3X sits beside it with a pairing printed under each letter (S = 2/4, M = 6/8, 2X = 16/18). But the letter's own figures are not a span of those numbers: M is 37/29/40, which is between a 6 (36) and an 8 (37½); 2X is 48, between 16 (47) and 18 (49). Attirel loads each letter as the point the brand prints for it, not as a band stretched across the numerics.`,
+      `Because every size is a point, you'll usually sit between two. The app reports the nearest and says which side of it you're on; on a fitted style, that's the difference between the two.`,
+    ],
+  },
+  {
+    category: 'The ladder jumps three and a half inches at 14',
+    text: [
+      `Numeric steps are an inch to size 6, an inch and a half at 8, two inches from 10 through 12 — then 12 to 14 is 3½ inches of bust (41½ to 45) and four of waist (33½ to 37½), before settling back to two-inch steps to 24. The alpha ladder has the same cliff between XL (41½) and 1X (45). If you're a 43-inch bust you're a full size and a half from either neighbour; the app will tell you which is nearer rather than pretend there's a size for you.`,
+    ],
+  },
+  {
+    category: 'Petite is exactly half an inch under regular',
+    text: [
+      `Reformation's petite tabs (0P–12P and XSP–XLP) are the regular figures minus half an inch at every size, alpha and numeric alike: XS 33/25/36 becomes XSP 32½/24½/35½; 10 at 39½ becomes 10P at 39. Petite stops at 12P/XLP — there's no 1X–3X petite. The app loads petite as separate sizes, so a petite result reads 6P, not 6.`,
+    ],
+  },
+  {
+    category: 'Denim: body waist is the label plus half an inch, then the gap grows',
+    text: [
+      `Reformation denim is sized 23 to 31 in regular and 32 to 38 extended. A 24 is for a 24½-inch waist, a 28 for 28½ — half an inch over the label, like AGOLDE. Above 28 the offset opens up: 29 is for a 30-inch waist, 30 for 31½, 31 for 33¼. So a 31 is not "a 30 plus an inch"; it's a 30 plus an inch and three quarters. Low hip is waist plus 10½ throughout the regular ladder.`,
+      `Because Reformation also sells a numeric size 24 (a 47½-inch waist), the app labels denim sizes "24 (denim)", "28 (denim)" and so on, so the two 24s can't be confused.`,
+    ],
+  },
+  {
+    category: 'The denim centimetre tab is not a conversion of the inch tab',
+    text: [
+      `Flip the same denim table from inches to centimetres and the figures stop agreeing. Size 29 is a 30-inch waist on the inch tab (76 cm) but 73.5 cm on the cm tab, which is 28.9 inches; 31 is 33¼ inches (84.5 cm) versus 81 cm (31.9 inches). Sizes 23 to 28 run about a centimetre under their inch equivalents, 29 to 31 three to three and a half under. The regular clothing tables don't have this problem. Attirel loads the inch denim table, which is the native one, and converts exactly.`,
+    ],
+  },
+  {
+    category: 'Extended denim 32–38 was published in centimetres',
+    text: [
+      `The extended tab we captured gives 96.5 cm for a 32 up to 111.5 cm for a 38, in 2.5 cm steps (36 to 38 is 5 cm). Those are exact inch multiples — 38, 39, 40, 41, 42, 44 inches — which means a 32 is for a 38-inch waist, a six-inch offset where regular 31 carries 2¼. Attirel loads these as published in centimetres.`,
+    ],
+  },
+  {
+    category: 'Reformation measures the low hip',
+    text: [
+      `The hip column is the low hip — "where your hip bone ends, approximately where the zipper of our jeans would end", three to four inches below the high hip. That's the widest point of the seat, which is where our measuring guide has you measure, so your hip measurement compares directly. The brand's bust is taken "1–2 inches below your armpit… over the furthest point of your chest", and the waist at "the halfway point between your belly button and the bottom of your ribs".`,
+    ],
+  },
+];
+
+const charts: ConversionTable[] = [
+  {
+    heading: 'Numeric sizes (regular, inches, body)',
+    note: 'Single points as published. Captured 5 December 2026.',
+    minWidth: 900,
+    headers: ['US', '0', '2', '4', '6', '8', '10', '12', '14', '16', '18', '20', '22', '24'],
+    rows: [
+      ['Bust', '33', '34', '35', '36', '37½', '39½', '41½', '45', '47', '49', '51', '53', '55'],
+      ['Waist', '25', '26', '27', '28', '29½', '31½', '33½', '37½', '39½', '41½', '43½', '45½', '47½'],
+      ['Low hip', '36', '37', '38', '39', '40½', '42½', '44½', '47½', '49½', '51½', '53½', '55½', '57½'],
+    ],
+  },
+  {
+    heading: 'Alpha sizes (regular, inches, body)',
+    note: 'Each letter is its own point. The pairing row is the brand’s label, not a span of those numerics.',
+    minWidth: 700,
+    headers: ['Size', 'XS', 'S', 'M', 'L', 'XL', '1X', '2X', '3X'],
+    rows: [
+      ['Pairs with', '0', '2/4', '6/8', '10', '12', '14', '16/18', '20'],
+      ['Bust', '33', '35', '37', '39½', '41½', '45', '48', '51'],
+      ['Waist', '25', '27', '29', '31½', '33½', '37½', '40½', '43½'],
+      ['Low hip', '36', '38', '40', '42½', '44½', '47½', '50½', '53½'],
+    ],
+  },
+  {
+    heading: 'Petite sizes (inches, body)',
+    note: 'Regular minus ½″ at every size. Alpha XSP–XLP pair with 0P, 2P/4P, 6P/8P, 10P and 12P and carry the same figures as those first numerics.',
+    minWidth: 700,
+    headers: ['US', '0P', '2P', '4P', '6P', '8P', '10P', '12P'],
+    rows: [
+      ['Alpha', 'XSP', 'SP', 'SP', 'MP', 'MP', 'LP', 'XLP'],
+      ['Bust', '32½', '33½', '34½', '35½', '37', '39', '41'],
+      ['Waist', '24½', '25½', '26½', '27½', '29', '31', '33'],
+      ['Hip', '35½', '36½', '37½', '38½', '40', '42', '44'],
+    ],
+  },
+  {
+    heading: 'Denim (regular, inches, body)',
+    note: 'Inch tab — the native figures. The page’s cm tab prints different values for 23–31 (see above).',
+    minWidth: 700,
+    headers: ['Size', '23', '24', '25', '26', '27', '28', '29', '30', '31'],
+    rows: [
+      ['Waist', '23½', '24½', '25½', '26½', '27½', '28½', '30', '31½', '33¼'],
+      ['Low hip', '34', '35', '36', '37', '38', '39', '40½', '42', '43¾'],
+    ],
+  },
+  {
+    heading: 'Denim (extended, cm, as published)',
+    note: 'Captured from the cm tab only.',
+    noteAfter: true,
+    minWidth: 600,
+    headers: ['Size', '32', '33', '34', '35', '36', '38'],
+    rows: [
+      ['Waist', '96.5', '99', '101.5', '104', '106.5', '111.5'],
+      ['Low hip', '124.5', '127', '129.5', '132', '134.5', '139.5'],
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: 'What Reformation size am I?',
+    a: "Find the numeric column whose bust, waist and low hip are nearest yours — every size is a single point, so you'll usually fall between two, and the app tells you which is closer. A 35-inch bust with a 27-inch waist is a 4 or an S exactly. For jeans, your waist is the label plus half an inch up to 28 (a 26½-inch waist is a 26), then the gap widens.",
+  },
+  {
+    q: 'Does Reformation run small?',
+    a: "Reformation says the guide is \"a general guideline\" and that \"exact measurements vary with each style\", and many of its dresses are cut close. By the chart, sizes are points with no tolerance printed — so if your bust is an inch over the figure for a 6, you are nearer an 8, not \"a 6 that runs small\". Trust the measurements over the label.",
+  },
+  {
+    q: 'Is Reformation M a 6 or an 8?',
+    a: "Neither, exactly. M is printed as 37/29/40, which is between the 6 (36/28/39) and the 8 (37½/29½/40½). The brand pairs M with 6/8 as a label, but the letter's figures are its own. If you're a 37-inch bust, M fits better than either number.",
+  },
+  {
+    q: 'What is Reformation petite sizing?',
+    a: "The regular chart minus half an inch at every size, in 0P–12P and XSP–XLP, with shorter proportions. If you're a regular 6 by measurement you're a 6P by measurement too — petite is about length, and the half inch narrower bust, waist and hip. There's no petite above 12P.",
+  },
+  {
+    q: 'Why does the app say "26 (denim)"?',
+    a: "Because Reformation also sells a size 24 in clothing (a 47½-inch waist) and a 24 in denim (a 24½-inch waist). We suffix every denim size so the two ladders can't be confused. The number is the brand's own label; only the suffix is ours.",
+  },
+  {
+    q: 'Does Reformation have a men’s size chart?',
+    a: "No. Reformation is a women's brand and its size guide is women's only, with a separate kids' table. Attirel loads it as women's.",
+  },
+];
+
+const related = [
+  { href: '/size-guides/agolde-size-chart-fit-guide/', label: 'AGOLDE size chart & fit guide (denim half an inch under your waist)' },
+  { href: '/size-guides/mango-size-chart-fit-guide/', label: 'Mango size chart & fit guide' },
+  { href: '/size-guides/zara/', label: 'Zara size chart & fit guide' },
+  { href: '/how-to-measure/', label: 'How to measure yourself' },
+];
+---
+
+<BrandGuide
+  brandKey="reformation"
+  brand="Reformation"
+  title="Reformation Size Chart & Fit Guide: Single Points, a 3½-Inch Jump at 14, Petite Half an Inch Under | Attirel"
+  description="Reformation's size guide gives one bust, waist and low hip per size, 0–24 and XS–3X, with a 3½-inch jump between 12 and 14. Petite is regular minus half an inch; denim is the label plus half an inch to 28, then more; and the denim cm tab doesn't match the inch tab."
+  h1="Reformation Size Chart & Fit Guide"
+  standardCharts={false}
+  chartsHeading="Reformation’s charts, as published"
+  typicalCharts={charts}
+  fitSections={fitSections}
+  fitSectionsHeading="How Reformation sizing actually works"
+  faqs={faqs}
+  related={related}
+  breadcrumbs
+>
+  <Fragment slot="verdict">
+    <p>
+      Reformation publishes single body points per size, not bands — numeric 0 to 24, alpha XS
+      to 3X, with the letters carrying their own figures rather than spanning the numbers they're
+      paired with. The ladder climbs an inch or two at a time until it jumps 3½ inches between 12
+      and 14. Petite is regular minus half an inch; denim 23–31 is your waist minus half an inch
+      up to 28, then the gap grows; and the denim centimetre tab prints different numbers from
+      the inch tab. The app sizes you from bust, waist and hip against the inch figures.
+    </p>
+  </Fragment>
+  <Fragment slot="method">
+    <ol class="mt-3 list-decimal space-y-2 pl-5">
+      <li>
+        <strong>Measure bust, waist and hip</strong> — the hip at the widest point of your seat,
+        which is Reformation's "low hip". Our
+        <a href="/how-to-measure/" class={linkClass}>measuring guide</a> shows where.
+      </li>
+      <li><strong>Find the nearest numeric column.</strong> Every size is a point; the app says which side you're on.</li>
+      <li><strong>Check the letter separately</strong> — M is its own point between 6 and 8.</li>
+      <li><strong>Jeans: waist minus ½ in to 28,</strong> then read the chart — 29 is a 30-inch waist.</li>
+    </ol>
+  </Fragment>
+  <Fragment slot="charts-intro">
+    <p class="mt-3 leading-relaxed text-ink/85">
+      Every figure below is Reformation's own, transcribed on 5 December 2026 from the
+      size guide on
+      <AffLink brand="reformation" href="https://www.thereformation.com/">thereformation.com</AffLink>
+      (inch toggle; regular, petite and extended tabs). These are the figures
+      <a href="https://www.attirel.ai/size-check" class={linkClass}>Attirel's size check</a>
+      reads for Reformation.
+    </p>
+  </Fragment>
+  <Fragment slot="tips">
+    <li><strong>Sizes are points.</strong> Expect to fall between two; the app says which is nearer.</li>
+    <li><strong>Mind the cliff at 14.</strong> 12 → 14 is 3½ inches of bust.</li>
+    <li><strong>M ≠ 6 or 8.</strong> The letter has its own figures.</li>
+    <li><strong>Petite = regular − ½ in.</strong> Stops at 12P.</li>
+    <li><strong>Denim: label + ½ in to 28.</strong> 29 is a 30-inch waist, 31 is 33¼.</li>
+    <li><strong>Read denim in inches.</strong> The cm tab disagrees with it.</li>
+  </Fragment>
+</BrandGuide>
