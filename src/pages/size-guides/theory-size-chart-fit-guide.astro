@@ -1,0 +1,189 @@
+---
+import BrandGuide from '../../components/BrandGuide.astro';
+import AffLink from '../../components/AffLink.astro';
+import type { ConversionTable } from '../../config/sizeConversions';
+
+const linkClass =
+  'font-semibold text-plum underline decoration-plum/40 underline-offset-2 hover:decoration-plum';
+
+const fitSections = [
+  {
+    category: 'Two tabs on every product: Product Measurement and Body Measurement',
+    text: [
+      `Theory's size guide opens from the product page and has two tabs. "Product Measurement" is the garment laid flat — a women's fitted shirt in M is 38.4 inches round the chest, a men's weekend shirt in M is 46.8. "Body Measurement" is you — a women's M is a 35–36-inch bust, a men's M a 38–40-inch chest. Only the second tab tells you your size; the first tells you how much room the garment adds (a men's weekend shirt carries eight to nine inches of ease; a women's fitted shirt about three). Attirel loads the Body Measurement tab and nothing from the product tab.`,
+    ],
+  },
+  {
+    category: "Women: one body chart, 00–18, and a letter called 'P'",
+    text: [
+      `The same women's body chart appears on every product we checked — blazer, dress, shirt. Numeric 00 to 18, each a single bust, waist and hip, one inch apart to size 8 and an inch and a half above. Waist is bust minus 6½ at every size; hip is bust plus 3¼. Beside each numeric is a letter, and the smallest is not XS but "P": 00 and 0 are P, 2 and 4 are S, 6 and 8 M, 10 and 12 L, 14 and 16 XL, 18 alone is XXL. Alpha-sized products (the fitted shirt, say) are sold as P, S, M, L, XL, XXL, so a result of "P" is a real Theory size, not a typo.`,
+    ],
+  },
+  {
+    category: "Men's pants: your waist is the label minus one, to the label",
+    text: [
+      `Men's pants are sized 28 to 40 (no 35, 37 or 39), and the body waist for each is a one-inch band ending at the label: a 32 is for a 31–32-inch waist, a 34 for 33–34. Hip is waist plus seven. The bands are contiguous, so a 32-inch waist is at the top of a 32 and the bottom of a 33. Compare Patagonia, where a 32 fits 33 inches, and Arc'teryx, where it fits 34. The product tab shows the garment waist at label plus two, so a Theory 32 pant measures 34 inches flat — two inches of ease over the body.`,
+    ],
+  },
+  {
+    category: "Men's shirts: two-inch chest bands, nothing else",
+    text: [
+      `Men's shirts are XS to XXL by chest alone — 34–36, 36–38, 38–40, 40–42, 42–44, 44–46 inches — with a body sleeve length and no waist or hip. The bands touch, so a 36-inch chest sits at the top of XS and the bottom of S. The men's blazer drawer has a Body Measurement tab too, which we haven't captured yet; blazers are sold by chest and length (36S, 40R, 44R) and the app doesn't size them for now.`,
+    ],
+  },
+  {
+    category: 'Shoes come with a foot length, and an unusual EU-to-US mapping',
+    text: [
+      `Theory shoes are sold in EU sizes, and the guide gives a Foot Length for each — a real body figure, which most fashion brands don't print. Men's 39 to 46 map to US 6 to 13 one-for-one (most brands make a 39 a US 6 or 6½ and a 46 a US 12 or 12½), with foot lengths that step unevenly: 25.9 cm for a 41, 26.2 for a 42, 27.2 for a 43. Women's 35 to 41 map to US 4½ to 10½, with foot lengths 22.4 to 26.4 cm in roughly 0.7 cm steps. The app sizes you from the Foot Length column and reports the US size.`,
+    ],
+  },
+  {
+    category: 'Centimetres are exact; inches are native',
+    text: [
+      `The clothing body tabs toggle between inches and centimetres, and the centimetre figures are exact conversions of whole and half inches (86.4 cm is 34, 62.2 is 24½), so there's no disagreement between the tabs. Theory's measuring instructions — bust "under your arms, around the fullest part of your chest", waist "around your natural waistline… slightly above the navel, and below the rib cage", hip "around the fullest part of your body at the top of your leg" — match ours.`,
+    ],
+  },
+];
+
+const charts: ConversionTable[] = [
+  {
+    heading: "Women's body measurements (inches)",
+    note: 'One chart on every product. Single points; the alpha row is the brand\'s pairing. Captured 5 December 2026.',
+    minWidth: 900,
+    headers: ['US', '00', '0', '2', '4', '6', '8', '10', '12', '14', '16', '18'],
+    rows: [
+      ['Alpha', 'P', 'P', 'S', 'S', 'M', 'M', 'L', 'L', 'XL', 'XL', 'XXL'],
+      ['Bust', '31', '32', '33', '34', '35', '36', '37½', '39', '40½', '42', '44'],
+      ['Waist', '24½', '25½', '26½', '27½', '28½', '29½', '31', '32½', '34', '35½', '37½'],
+      ['Hip', '34¼', '35¼', '36¼', '37¼', '38¼', '39¼', '40¾', '42¼', '43¾', '45¼', '47¼'],
+    ],
+  },
+  {
+    heading: "Men's shirts, body (inches)",
+    minWidth: 600,
+    headers: ['Size', 'XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    rows: [['Chest', '34–36', '36–38', '38–40', '40–42', '42–44', '44–46']],
+  },
+  {
+    heading: "Men's pants, body (inches)",
+    note: 'Body waist = label − 1 to label; hip = waist + 7.',
+    minWidth: 800,
+    headers: ['Size', '28', '29', '30', '31', '32', '33', '34', '36', '38', '40'],
+    rows: [
+      ['Waist', '27–28', '28–29', '29–30', '30–31', '31–32', '32–33', '33–34', '35–36', '37–38', '39–40'],
+      ['Hip', '34–35', '35–36', '36–37', '37–38', '38–39', '39–40', '40–41', '42–43', '44–45', '46–47'],
+    ],
+  },
+  {
+    heading: "Men's shoes — foot length",
+    minWidth: 700,
+    headers: ['Theory (EU)', '39', '40', '41', '42', '43', '44', '45', '46'],
+    rows: [
+      ['US', '6', '7', '8', '9', '10', '11', '12', '13'],
+      ['Foot length (cm)', '23.6', '24.6', '25.9', '26.2', '27.2', '27.9', '28.2', '28.7'],
+      ['Foot length (in)', '9.3', '9.7', '10.2', '10.3', '10.7', '11', '11.1', '11.3'],
+    ],
+  },
+  {
+    heading: "Women's shoes — foot length",
+    noteAfter: true,
+    note: 'Identical on the Ainsle bootie and Silvie pump.',
+    minWidth: 700,
+    headers: ['Theory (EU)', '35', '36', '37', '38', '39', '40', '41'],
+    rows: [
+      ['US', '4½', '5½', '6½', '7½', '8½', '9½', '10½'],
+      ['Foot length (cm)', '22.4', '23.1', '23.9', '24.4', '25.1', '25.7', '26.4'],
+      ['Foot length (in)', '8.8', '9.1', '9.4', '9.6', '9.9', '10.1', '10.4'],
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: 'What Theory size am I?',
+    a: "Women: find the numeric whose bust, waist and hip are nearest yours — a 35-inch bust with a 28½ waist is a 6, which is an M. Every size is a single point, so the app says which side of a size you're on. Men's shirts by chest (38–40 is M); men's pants by waist, label minus one to the label (a 31–32-inch waist is a 32).",
+  },
+  {
+    q: 'What does P mean in Theory sizes?',
+    a: "It's the brand's smallest alpha size, covering numeric 00 and 0 — a 31–32-inch bust. Theory doesn't use XS; where other brands print XS, Theory prints P. A result of 'P' from the app is a real size you can buy.",
+  },
+  {
+    q: 'Does Theory run small?',
+    a: "By the Body Measurement tab, Theory is true to measurement: a women's 6 is cut for a 35-inch bust, a men's 32 pant for a 31–32-inch waist. Many Theory cuts are slim, so the Product Measurement tab is worth a look — it shows the garment's own dimensions, and the gap between the two tabs is the ease you'll get.",
+  },
+  {
+    q: 'Is a Theory men\'s 32 a 32-inch waist?',
+    a: "A 31-to-32-inch waist. Theory's pants fit a one-inch band ending at the label, so a 32 is the right size for a 32-inch waist, and so is the top of a 31-inch one. The pant itself measures 34 inches at the waistband on the product tab.",
+  },
+  {
+    q: 'What is a Theory 41 in US shoe sizes?',
+    a: "Men's 41 is a US 8 (foot length 25.9 cm); women's 41 is a US 10½ (26.4 cm). Theory maps EU to US one size per size on men's, which is half a size off most brands' tables, so go by the foot length rather than your usual EU-to-US conversion.",
+  },
+  {
+    q: 'Does Theory have a men\'s blazer size chart?',
+    a: "Yes, in the same drawer — blazers are sold as chest-plus-length (36S, 40R, 44L) and the guide shows garment length, shoulder and sleeve per size, with a Body Measurement tab we haven't captured yet. The app doesn't size Theory blazers for now.",
+  },
+];
+
+const related = [
+  { href: '/size-guides/hawes-and-curtis-size-chart-fit-guide/', label: 'Hawes & Curtis size chart & fit guide (dress shirts by collar)' },
+  { href: '/size-guides/tm-lewin-size-chart-fit-guide/', label: 'T.M. Lewin size chart & fit guide' },
+  { href: '/size-guides/reformation-size-chart-fit-guide/', label: 'Reformation size chart & fit guide (single points per size)' },
+  { href: '/how-to-measure/', label: 'How to measure yourself' },
+];
+---
+
+<BrandGuide
+  brandKey="theory"
+  brand="Theory"
+  title="Theory Size Chart & Fit Guide: Body vs Product Tabs, the 'P' Size, Pants Label − 1 | Attirel"
+  description="Theory's size guide has a Product tab (the garment) and a Body tab (you); only the second gives your size. Women's 00–18 with 'P' as the smallest letter, men's pants fitting a waist one inch under the label to the label, and shoes with a printed foot length."
+  h1="Theory Size Chart & Fit Guide"
+  standardCharts={false}
+  chartsHeading="Theory’s charts, as published"
+  typicalCharts={charts}
+  fitSections={fitSections}
+  fitSectionsHeading="How Theory sizing actually works"
+  faqs={faqs}
+  related={related}
+  breadcrumbs
+>
+  <Fragment slot="verdict">
+    <p>
+      Theory publishes two tables for every product: the garment's own measurements and the
+      body it's cut for. Only the body table gives your size, and it's the one Attirel reads.
+      Women get one body chart across the range — 00 to 18, single points, with "P" as the
+      smallest letter where other brands say XS. Men's shirts are two-inch chest bands; men's
+      pants fit a waist from an inch under the label to the label. Shoes print a foot length,
+      with an EU-to-US mapping half a size off most brands'. Inches are native and the
+      centimetre tabs convert exactly.
+    </p>
+  </Fragment>
+  <Fragment slot="method">
+    <ol class="mt-3 list-decimal space-y-2 pl-5">
+      <li>
+        <strong>Measure bust/chest, waist and hip.</strong> Theory's instructions match our
+        <a href="/how-to-measure/" class={linkClass}>measuring guide</a>.
+      </li>
+      <li><strong>Open the Body Measurement tab,</strong> not Product Measurement.</li>
+      <li><strong>Women: nearest numeric point;</strong> the letter follows (00–0 = P).</li>
+      <li><strong>Men: shirts by chest band; pants by waist,</strong> label − 1 to label.</li>
+    </ol>
+  </Fragment>
+  <Fragment slot="charts-intro">
+    <p class="mt-3 leading-relaxed text-ink/85">
+      Every figure below is Theory's own, transcribed on 5 December 2026 from the Size Guide
+      drawers (United States, Body Measurement tab) on product pages at
+      <AffLink brand="theory" href="https://www.theory.com/">theory.com</AffLink>. These are
+      the figures <a href="https://www.attirel.ai/size-check" class={linkClass}>Attirel's size check</a>
+      reads for Theory.
+    </p>
+  </Fragment>
+  <Fragment slot="tips">
+    <li><strong>Body tab, not Product tab.</strong> The garment table is ease, not size.</li>
+    <li><strong>P is the smallest size,</strong> not a misprint. 00–0.</li>
+    <li><strong>Women's sizes are points.</strong> Expect to fall between two.</li>
+    <li><strong>Men's pants: waist − 1 to waist</strong> is the label.</li>
+    <li><strong>Shoes by foot length.</strong> The EU→US column runs half a size off the usual.</li>
+  </Fragment>
+</BrandGuide>
