@@ -28,7 +28,13 @@ const fitSections = [
   {
     category: "Men's shirts: two-inch chest bands, nothing else",
     text: [
-      `Men's shirts are XS to XXL by chest alone — 34–36, 36–38, 38–40, 40–42, 42–44, 44–46 inches — with a body sleeve length and no waist or hip. The bands touch, so a 36-inch chest sits at the top of XS and the bottom of S. The men's blazer drawer has a Body Measurement tab too, which we haven't captured yet; blazers are sold by chest and length (36S, 40R, 44R) and the app doesn't size them for now.`,
+      `Men's shirts are XS to XXL by chest alone — 34–36, 36–38, 38–40, 40–42, 42–44, 44–46 inches — with a body sleeve length and no waist or hip. The bands touch, so a 36-inch chest sits at the top of XS and the bottom of S.`,
+    ],
+  },
+  {
+    category: "Men's blazers: the label is the top of your chest band",
+    text: [
+      `Blazers are sold by chest and length — 36S, 40R, 44L — and the body tab prints the R sizes: a 36R is for a 34–36-inch chest, a 40R for 38–40, a 48R for 46–48. Your chest is two inches under the label to the label, and the same two-inch bands as the shirts chart, shifted: a shirt M (38–40) is a blazer 40R. S and L share the chest band and change only the length and sleeve, which the product tab lists (a 40XS is 27½ inches long, a 40XL 30). The app reports the R size; pick your length from the product tab.`,
     ],
   },
   {
@@ -63,6 +69,13 @@ const charts: ConversionTable[] = [
     minWidth: 600,
     headers: ['Size', 'XS', 'S', 'M', 'L', 'XL', 'XXL'],
     rows: [['Chest', '34–36', '36–38', '38–40', '40–42', '42–44', '44–46']],
+  },
+  {
+    heading: "Men's blazers, body (inches)",
+    note: 'Body chest = label − 2 to label. S and L lengths share the band.',
+    minWidth: 700,
+    headers: ['Size', '36R', '38R', '40R', '42R', '44R', '46R', '48R'],
+    rows: [['Chest', '34–36', '36–38', '38–40', '40–42', '42–44', '44–46', '46–48']],
   },
   {
     heading: "Men's pants, body (inches)",
@@ -120,8 +133,8 @@ const faqs = [
     a: "Men's 41 is a US 8 (foot length 25.9 cm); women's 41 is a US 10½ (26.4 cm). Theory maps EU to US one size per size on men's, which is half a size off most brands' tables, so go by the foot length rather than your usual EU-to-US conversion.",
   },
   {
-    q: 'Does Theory have a men\'s blazer size chart?',
-    a: "Yes, in the same drawer — blazers are sold as chest-plus-length (36S, 40R, 44L) and the guide shows garment length, shoulder and sleeve per size, with a Body Measurement tab we haven't captured yet. The app doesn't size Theory blazers for now.",
+    q: 'What Theory blazer size am I?',
+    a: "By chest: the label is the top of a two-inch band, so a 39-inch chest is a 40R (38–40), a 42-inch chest a 42R (40–42). The body tab prints only R; S and L share the chest and change the length — a 40XS is 27½ inches long, a 40R 28¾, a 40XL 30 on the product tab. The app gives you the R size; choose the length by height.",
   },
 ];
 
@@ -167,7 +180,7 @@ const related = [
       </li>
       <li><strong>Open the Body Measurement tab,</strong> not Product Measurement.</li>
       <li><strong>Women: nearest numeric point;</strong> the letter follows (00–0 = P).</li>
-      <li><strong>Men: shirts by chest band; pants by waist,</strong> label − 1 to label.</li>
+      <li><strong>Men: shirts by chest band; blazers chest − 2 to chest; pants waist − 1 to waist.</strong></li>
     </ol>
   </Fragment>
   <Fragment slot="charts-intro">
