@@ -166,7 +166,8 @@ const nav = [
       // "Try the App" / "Try Attirel Free" CTA clicks, tagged by where they
       // sit. Same pattern as the guide analytics in BrandGuide: each CTA
       // carries data-app-cta="<placement>" and reports it as the event prop.
-      import { track } from '@vercel/analytics';
+      // `track` from src/scripts/va.ts drops automated sessions and adds paid: yes|no.
+      import { track } from '../scripts/va';
 
       document.querySelectorAll('[data-app-cta]').forEach((el) => {
         el.addEventListener('click', () => {

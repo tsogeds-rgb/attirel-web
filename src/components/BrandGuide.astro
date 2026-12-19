@@ -344,12 +344,17 @@ const isCheckerBrand = brands.some((b) => b.slug === brandKey);
   <script>
     // Campaign analytics for guide pages: CTA clicks and scroll depth.
     // Runs only where BrandGuide renders (the brand guides), so these events
-    // are inherently scoped to guides.
-    import { track } from '@vercel/analytics';
+    // are inherently scoped to guides. `track` comes from src/scripts/va.ts:
+    // it drops automated sessions and tags every event with paid: yes|no.
+    import { track, paid } from '../scripts/va';
 
     const guide =
       window.location.pathname.replace(/^\/size-guides\//, '').replace(/\/+$/, '') ||
       window.location.pathname;
+
+    // Denominator for the paid funnel: one event per paid landing. Pageviews
+    // can't be split by UTM on the free analytics tier, events can.
+    if (paid === 'yes') track('paid_guide_view', { guide });
 
     document.querySelectorAll('[data-va="size-check-cta"]').forEach((el) => {
       el.addEventListener('click', () => track('guide_size_check_cta', { guide }));
@@ -369,8 +374,9 @@ const isCheckerBrand = brands.some((b) => b.slug === brandKey);
       for (const t of thresholds) {
         const reached = t === 100 ? seen >= doc.scrollHeight - 2 : pct >= t;
         if (reached && !fired.has(t)) {
-          fired.add(t);
-          track('guide_scroll_depth', { guide, depth: t });
+          // Requires a real input event first: crawlers scroll, people wheel/touch.
+          // Only mark the threshold once it has actually been sent.
+          if (track('guide_scroll_depth', { guide, depth: t }, true)) fired.add(t);
         }
       }
       if (fired.size === thresholds.length) window.removeEventListener('scroll', onScroll);
