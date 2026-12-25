@@ -12,6 +12,23 @@
 //     headless browser scrolls without ever moving a pointer.
 import { track as vaTrack } from '@vercel/analytics';
 
+// Our inline scripts can run before the <Analytics /> loader (which sits at
+// the end of <body>) has initialised. @vercel/analytics drops track() calls
+// made before window.va exists, which lost every paid_guide_view in the first
+// week of round two. Pre-create the same queue the loader would create; the
+// loader adopts it (window.va = window.va || queue) and drains window.vaq.
+declare global {
+  interface Window {
+    va?: (...args: unknown[]) => void;
+    vaq?: unknown[][];
+  }
+}
+if (typeof window !== 'undefined' && typeof window.va !== 'function') {
+  window.va = function (...params: unknown[]) {
+    (window.vaq = window.vaq || []).push(params);
+  };
+}
+
 const PAID_KEY = 'attirel_paid';
 
 function readPaid(): boolean {
